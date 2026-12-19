@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResQNet 3D — Next-Gen Crash Intelligence &amp; Multi-Agency Command</title>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- 3D LAYERED BACKDROP: GENERATED 3D HIGHWAY ART + LIVE 60FPS 3D CANVAS -->
+  <div class="backdrop-layer" aria-hidden="true">
+    <div class="backdrop-photo"></div>
+    <canvas id="bg-3d-canvas"></canvas>
+    <div class="backdrop-vignette"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- TOP HEADER: RED / WHITE / BLUE + LANGUAGE + ROOM PRESENCE -->
+    <header class="top-header glass-3d">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 44 44" width="40" height="40" fill="none">
+            <path d="M22 2L39 9V21C39 31.2 31.8 38.6 22 42C12.2 38.6 5 31.2 5 21V9L22 2Z" fill="#FFFFFF" stroke="#FF2E4C" stroke-width="2.5"/>
+            <path d="M22 6L35 11.5V21C35 28.8 29.6 34.4 22 37.2C14.4 34.4 9 28.8 9 21V11.5L22 6Z" fill="#0B2545"/>
+            <path d="M19 14H25V19H30V25H25V30H19V25H14V19H19V14Z" fill="#FF2E4C"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">ResQNet <span class="title-3d-tag">3D</span></h1>
+            <span class="rwb-badge" data-i18n="brand_badge">EMERGENCY RESPONSE</span>
+            <span class="room-live-pill" id="room-live-pill" title="Live Control Room Operators Connected">
+              <span class="room-dot"></span>
+              <span id="room-consoles-count">1</span> in Room
+            </span>
+          </div>
+          <p class="brand-subtitle" data-i18n="brand_sub">3D Crash Intelligence, Fire Safety, Live Room Sync &amp; Multi-Country Rescue</p>
+        </div>
+      </div>
+
+      <div class="header-status-group">
+        <div class="corridor-pill" id="corridor-badge">
+          <span class="pill-icon-blue"></span>
+          <span id="corridor-name">Loading corridor...</span>
+        </div>
+
+        <select id="lang-select" class="header-select" aria-label="Select Language">
+          <option value="en">EN · English</option>
+          <option value="hi">HI · िही</option>
+          <option value="or">OR · ଓଡ଼  ିଆ</option>
+          <option value="es">ES · Español</option>
+          <option value="fr">FR · Français</option>
+          <option value="ar">AR · ﺔﯿﺑﺮﻌﻟا</option>
+          <option value="ja">JA · 日本語</option>
+        </select>
+
+        <select id="transition-style-select" class="header-select" aria-label="Layer 3D Transition Style" title="Choose 3D transition effect">
+          <option value="auto-vary">FX: Auto-Vary 3D</option>
+          <option value="cube-3d">FX: Cube Rotate 3D</option>
+          <option value="flip-3d">FX: Deck Flip 3D</option>
+          <option value="orbit-3d">FX: Orbit Arc 3D</option>
+          <option value="slide-depth">FX: Depth Stack</option>
+          <option value="zoom-rise">FX: Hyper Tunnel</option>
+        </select>
+
+        <div class="stream-indicator" id="stream-indicator" data-state="connecting">
+          <span class="stream-dot"></span>
+          <span id="stream-status-text">Connecting...</span>
+        </div>
+
+        <button class="header-action-btn" id="btn-sound-toggle" type="button">
+          <span id="sound-toggle-label">Sound: Off</span>
+        </button>
+
+        <div class="utc-clock-box">
+          <span class="utc-label">UTC</span>
+          <time id="utc-clock">--:--:--</time>
+        </div>
+      </div>
+    </header>
+
+    <!-- 6-LAYER NAVIGATION BAR -->
+    <nav class="layer-nav glass-3d" aria-label="6-Layer Workspace">
+      <div class="layer-tabs" role="tablist">
+        <button class="layer-tab active" role="tab" aria-selected="true" data-layer="overview">
+          <span class="layer-num">1</span>
+          <span data-i18n="layer_1">Command Center</span>
+        </button>
+        <button class="layer-tab" role="tab" aria-selected="false" data-layer="routemap">
+          <span class="layer-num">2</span>
+          <span data-i18n="layer_2">3D Car &amp; Route Map</span>
+        </button>
+        <button class="layer-tab" role="tab" aria-selected="false" data-layer="beds">
+          <span class="layer-num">3</span>
+          <span data-i18n="layer_3">Hospital Beds</span>
+        </button>
+        <button class="layer-tab" role="tab" aria-selected="false" data-layer="directory">
+          <span class="layer-num">4</span>
+          <span data-i18n="layer_4">Rescue Directory</span>
+        </button>
+        <button class="layer-tab" role="tab" aria-selected="false" data-layer="hardware">
+          <span class="layer-num">5</span>
+          <span data-i18n="layer_5">Hardware &amp; Gateways</span>
+        </button>
+        <button class="layer-tab" role="tab" aria-selected="false" data-layer="guide">
+          <span class="layer-num">6</span>
+          <span data-i18n="layer_6">Global Models &amp; Guide</span>
+        </button>
+        <button class="layer-tab" role="tab" aria-selected="false" data-layer="twin">
+          <span class="layer-num">7</span>
+          <span data-i18n="layer_7">3D Virtual Twin</span>
+        </button>
+        <button class="layer-tab" role="tab" aria-selected="false" data-layer="ops">
+          <span class="layer-num">8</span>
+          <span data-i18n="layer_8">Operations Deck</span>
+        </button>
+      </div>
+
+      <div class="nav-right-controls">
+        <label class="toggle-chip">
+          <input type="checkbox" id="toggle-tech-details" />
+          <span data-i18n="sensor_toggle">Show Sensor Details</span>
+        </label>
+        <button class="btn-blue-outline" id="btn-open-handover" type="button" disabled data-i18n="btn_handover">
+          Printable Summary
+        </button>
+      </div>
+    </nav>
+
+    <!-- 6-CARD 3D KPI RIBBON -->
+    <section class="kpi-ribbon" aria-label="Live Metrics">
+      <article class="kpi-card card-3d accent-blue">
+        <span class="kpi-label" data-i18n="kpi_active">Active Emergencies</span>
+        <strong class="kpi-value" id="kpi-active-incidents">0</strong>
+        <span class="kpi-sub">Real ECU alerts</span>
+      </article>
+      <article class="kpi-card card-3d accent-red">
+        <span class="kpi-label" data-i18n="kpi_fire">Fire &amp; Smoke Alerts</span>
+        <strong class="kpi-value" id="kpi-fire-alerts">0</strong>
+        <span class="kpi-sub">Fire teams / foam active</span>
+      </article>
+      <article class="kpi-card card-3d accent-blue">
+        <span class="kpi-label" data-i18n="kpi_police">Police Units Sent</span>
+        <strong class="kpi-value" id="kpi-police-dispatches">0</strong>
+        <span class="kpi-sub">Patrol clearing route</span>
+      </article>
+      <article class="kpi-card card-3d accent-green">
+        <span class="kpi-label" data-i18n="kpi_people">People Involved</span>
+        <strong class="kpi-value" id="kpi-total-occupants">0</strong>
+        <span class="kpi-sub">Measured &amp; estimated</span>
+      </article>
+      <article class="kpi-card card-3d accent-amber">
+        <span class="kpi-label" data-i18n="kpi_dup">Repeat Signals Blocked</span>
+        <strong class="kpi-value" id="kpi-duplicates-blocked">0</strong>
+        <span class="kpi-sub">Auto-ACK deduplicated</span>
+      </article>
+      <article class="kpi-card card-3d accent-green">
+        <span class="kpi-label" data-i18n="kpi_hosp">Hospitals Ready</span>
+        <strong class="kpi-value" id="kpi-hospitals-ready">0</strong>
+        <span class="kpi-sub">Emergency bays prepared</span>
+      </article>
+    </section>
+
+    <!-- ================================================================
+         LAYER 1: LIVE 3D COMMAND CENTER
+         ================================================================ -->
+    <section class="layer-view active" id="layer-overview">
+      <main class="command-grid">
+        <!-- LEFT PANEL: INCOMING ALERTS + LIVE ROOM CHAT -->
+        <aside class="panel glass-3d queue-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Incoming Vehicle Alerts</h2>
+              <p class="panel-caption">4G Cellular &amp; LoRa Radio Stream</p>
+            </div>
+            <span class="count-pill" id="queue-count-pill">0</span>
+          </div>
+          <div class="queue-search-bar">
+            <input type="search" id="queue-search-input" placeholder="Search ID, vehicle, severity..." />
+          </div>
+          <div class="panel-body queue-list" id="incident-queue">
+            <div class="standby-state" id="queue-standby">
+              <div class="radar-ring" aria-hidden="true"><div class="radar-core"></div></div>
+              <h3 data-i18n="standby_title">Listening for ESP32-S3 ECU Telemetry</h3>
+              <p data-i18n="standby_desc">Connected to the live command room. Genuine crash, fire-risk, or SOS packets from vehicles appear here automatically.</p>
+            </div>
+          </div>
+
+          <!-- LIVE CONTROL ROOM SYNC MINI-FEED -->
+          <div class="room-sync-dock">
+            <div class="room-dock-head">
+              <strong data-i18n="room_title">Live Control Room Sync</strong>
+              <span class="pill pill-blue" id="room-badge-live">LIVE ROOM</span>
+            </div>
+            <div class="room-messages-list" id="room-messages-list">
+              <div class="room-empty">Room connected — type below to broadcast to all open consoles.</div>
+            </div>
+            <form class="room-chat-form" id="room-chat-form">
+              <input type="text" id="room-chat-input" placeholder="Broadcast update to room..." maxlength="240" />
+              <button class="btn-blue-primary" type="submit">Send</button>
+            </form>
+          </div>
+        </aside>
+
+        <!-- CENTER PANEL: 3D CAR TRANSITION STAGE + SAFETY + MAP + PACKET -->
+        <section class="panel glass-3d center-panel">
+          <div class="panel-header">
+            <div class="selected-header-meta">
+              <h2 id="center-incident-title">Command Overview — Ready &amp; Monitoring</h2>
+              <p class="panel-caption" id="center-incident-subtitle">
+                Connected to live room. Inspect the 3D car safety stages, safe road map, or hospital beds anytime.
+              </p>
+            </div>
+            <div class="center-header-badges" id="center-header-badges"></div>
+          </div>
+
+          <div class="panel-body center-scroll">
+            <!-- 3D CAR STATE TRANSITION STAGE -->
+            <section class="car-3d-stage" id="car-3d-stage" data-car-phase="cruise">
+              <div class="car-stage-top">
+                <div>
+                  <span class="section-eyebrow light">INTERACTIVE 3D VEHICLE SAFETY TRANSITION</span>
+                  <h3 id="car-stage-headline">Stage 1: Highway Cruise &amp; Live Sensor Watch</h3>
+                </div>
+                <div class="car-phase-pills" id="car-phase-pills">
+                  <button class="phase-btn active" data-phase="cruise" type="button">1. Cruise</button>
+                  <button class="phase-btn" data-phase="impact" type="button">2. Impact</button>
+                  <button class="phase-btn" data-phase="airbags" type="button">3. Airbags</button>
+                  <button class="phase-btn" data-phase="foam" type="button">4. Fire Foam</button>
+                  <button class="phase-btn" data-phase="rescue" type="button">5. Rescue</button>
+                </div>
+              </div>
+
+              <div class="car-viewport-3d">
+                <div id="car-3d-webgl" class="car-webgl-mount" aria-label="Interactive 3D Virtual Car Model"></div>
+                <div class="car-stage-tools">
+                  <button class="phase-btn" id="btn-car-explode" type="button">Explode CAD</button>
+                  <button class="phase-btn active" id="btn-car-labels" type="button">3D Labels</button>
+                  <button class="phase-btn" id="btn-car-reset" type="button">Reset 360&deg;</button>
+                </div>
+                <div class="car-hud-metrics">
+                  <div class="hud-chip"><span>Impact Force</span><strong id="hud-gforce">1.0 g</strong></div>
+                  <div class="hud-chip"><span>Tilt / Roll</span><strong id="hud-tilt">0.0&deg;</strong></div>
+                  <div class="hud-chip"><span>Fire Status</span><strong id="hud-fire">Clear</strong></div>
+                  <div class="hud-chip"><span>Backup UPS</span><strong id="hud-ups">Ready</strong></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- FIRE, FUEL & HEAT SAFETY BANNER -->
+            <section class="fire-banner" id="fire-banner" data-risk="STANDBY">
+              <div class="fire-banner-head">
+                <div>
+                  <span class="section-eyebrow">FUEL LEAK, ENGINE HEAT &amp; FIRE SAFETY</span>
+                  <h3 id="fire-banner-status">All Systems Clear — Waiting for Vehicle Signal</h3>
+                </div>
+                <span class="risk-pill" id="fire-risk-badge">STANDBY</span>
+              </div>
+              <div class="gauge-row">
+                <div class="gauge-card">
+                  <div class="gauge-top">
+                    <span>Fuel Fumes <small class="tech-only">(MQ-2/MQ-5)</small></span>
+                    <strong id="gauge-vapor-val">-- ppm</strong>
+                  </div>
+                  <div class="gauge-track"><div class="gauge-fill" id="gauge-vapor-bar" style="width:0%"></div></div>
+                  <div class="gauge-scale"><span>Safe (0)</span><span>Warn: 300</span><span>Danger: 650+</span></div>
+                </div>
+                <div class="gauge-card">
+                  <div class="gauge-top">
+                    <span>Engine / EV Heat <small class="tech-only">(DS18B20)</small></span>
+                    <strong id="gauge-temp-val">-- &deg;C</strong>
+                  </div>
+                  <div class="gauge-track"><div class="gauge-fill" id="gauge-temp-bar" style="width:0%"></div></div>
+                  <div class="gauge-scale"><span>20&deg;C</span><span id="gauge-temp-rise">Rise: --</span><span>Danger: 118&deg;C</span></div>
+                </div>
+                <div class="gauge-card">
+                  <div class="gauge-top">
+                    <span>Open Flame <small class="tech-only">(YG1006 IR)</small></span>
+                    <strong id="gauge-flame-val">STANDBY</strong>
+                  </div>
+                  <div class="flame-indicator" id="flame-indicator-box">
+                    <span class="flame-dot"></span>
+                    <span id="flame-indicator-text">No flame detected</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 5-STEP RESCUE PROGRESS -->
+            <section class="pipeline-bar">
+              <div class="pipe-step" data-stage="1"><span class="pipe-num">1</span><span class="pipe-name">1. Detect</span></div>
+              <div class="pipe-connector"></div>
+              <div class="pipe-step" data-stage="2"><span class="pipe-num">2</span><span class="pipe-name">2. Assess</span></div>
+              <div class="pipe-connector"></div>
+              <div class="pipe-step" data-stage="3"><span class="pipe-num">3</span><span class="pipe-name">3. Protect</span></div>
+              <div class="pipe-connector"></div>
+              <div class="pipe-step" data-stage="4"><span class="pipe-num">4</span><span class="pipe-name">4. Alert</span></div>
+              <div class="pipe-connector"></div>
+              <div class="pipe-step" data-stage="5"><span class="pipe-num">5</span><span class="pipe-name">5. Assist</span></div>
+            </section>
+
+            <!-- AIRBAGS & 4-ZONE SUPPRESSION -->
+            <section class="protection-grid">
+              <article class="subcard card-3d">
+                <div class="subcard-header">
+                  <div>
+                    <h3>Car Airbags &amp; Seatbelts</h3>
+                    <p class="subcard-sub">Stage-3 smart occupant protection</p>
+                  </div>
+                  <span class="evidence-tag ev-unavailable" id="ap-evidence-tag">STANDBY</span>
+                </div>
+                <div class="ap-list">
+                  <div class="ap-item"><span>Front Smart Airbags</span><strong class="ap-state" id="ap-front-airbags">Ready</strong></div>
+                  <div class="ap-item"><span>Side Curtain Airbags</span><strong class="ap-state" id="ap-side-curtains">Ready</strong></div>
+                  <div class="ap-item"><span>Seatbelt Tighteners</span><strong class="ap-state" id="ap-pretensioners">Ready</strong></div>
+                </div>
+              </article>
+
+              <article class="subcard card-3d">
+                <div class="subcard-header">
+                  <div>
+                    <h3>On-Board Fire Extinguishers (4 Zones)</h3>
+                    <p class="subcard-sub">Remote Nano-Foam &amp; cooling mist controls</p>
+                  </div>
+                  <button class="btn-danger-sm" id="btn-trigger-all-zones" type="button" disabled>Spray All Zones</button>
+                </div>
+                <div class="suppression-zones" id="suppression-zones"></div>
+              </article>
+            </section>
+
+            <!-- REAL OPENSTREETMAP STREET MAP (WHERE TO GO VS WHERE NOT TO GO) -->
+            <section class="subcard card-3d map-card">
+              <div class="subcard-header map-header-wrap">
+                <div>
+                  <h3>Live Street Map — Where To Go &amp; Where Not To Go</h3>
+                  <p class="subcard-sub" id="map-routesync-summary">Real OpenStreetMap street network with safe paths and avoid zones.</p>
+                </div>
+                <div class="map-controls-bar">
+                  <div class="map-legend">
+                    <span class="legend-item"><i class="dot-go"></i>Safe Path</span>
+                    <span class="legend-item"><i class="dot-avoid"></i>Avoid Zone</span>
+                    <span class="legend-item"><i class="dot-fire"></i>Fire</span>
+                    <span class="legend-item"><i class="dot-police"></i>Police</span>
+                    <span class="legend-item"><i class="dot-hosp"></i>Hospital</span>
+                  </div>
+                  <button class="btn-blue-soft" id="btn-expand-map" type="button">Full Map &amp; Hazard Pin</button>
+                </div>
+              </div>
+              <div class="leaflet-map-box" id="overview-map"></div>
+              <div class="route-guidance-strip">
+                <div class="guidance-pill go">
+                  <strong data-i18n="where_to_go">Where To Go (Safe Route):</strong>
+                  <span id="overview-go-text">NH-16 main corridor &amp; emergency lay-bys open.</span>
+                </div>
+                <div class="guidance-pill avoid">
+                  <strong data-i18n="where_not_to_go">Where Not To Go (Avoid / Danger):</strong>
+                  <span id="overview-avoid-text">Red zones mark bottlenecks, roadblocks, and crash exclusion rings.</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- 4-CARD EVIDENCE-LABELLED CONTEXT PACKET -->
+            <section class="context-grid">
+              <article class="subcard card-3d">
+                <div class="subcard-header"><h3>1. Car Type &amp; Fire Hazards</h3></div>
+                <div class="ctx-rows" id="ctx-vehicle-rows"></div>
+              </article>
+              <article class="subcard card-3d">
+                <div class="subcard-header"><h3>2. People Inside &amp; Seat Map</h3></div>
+                <div id="ctx-passengers-body"></div>
+              </article>
+              <article class="subcard card-3d">
+                <div class="subcard-header"><h3>3. Smartwatch Health Signal</h3></div>
+                <div id="ctx-watch-body"></div>
+              </article>
+              <article class="subcard card-3d">
+                <div class="subcard-header"><h3>4. Crash Force &amp; Backup Power</h3></div>
+                <div class="ctx-rows" id="ctx-dynamics-rows"></div>
+              </article>
+            </section>
+          </div>
+        </section>
+
+        <!-- RIGHT PANEL: TABBED EMERGENCY RESPONSE DESK -->
+        <aside class="panel glass-3d drawer-panel">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-tab="fire-police">Fire &amp; Police</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="hospitals">Hospitals</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="audit-log">Activity Log</button>
+          </div>
+          <div class="panel-body drawer-body">
+            <div class="tab-pane active" id="tab-fire-police"></div>
+            <div class="tab-pane" id="tab-hospitals"></div>
+            <div class="tab-pane" id="tab-audit-log"></div>
+          </div>
+        </aside>
+      </main>
+    </section>
+
+    <!-- ================================================================
+         LAYER 2: 3D CAR & SAFE ROUTE MAP + LIVE HAZARD PINNING
+         ================================================================ -->
+    <section class="layer-view" id="layer-routemap">
+      <div class="routemap-layout">
+        <aside class="panel glass-3d route-sidebar">
+          <div class="panel-header">
+            <div>
+              <h2>Safe Route &amp; Road Hazards</h2>
+              <p class="panel-caption">Click anywhere on the map to pin a real road hazard</p>
+            </div>
+          </div>
+          <div class="panel-body route-sidebar-body">
+            <div class="planner-box">
+              <h3>Plan Safe Driving Path (Where To Go)</h3>
+              <label class="field-label" for="planner-from">Start From</label>
+              <select id="planner-from" class="ui-select"></select>
+              <label class="field-label" for="planner-to">Go To</label>
+              <select id="planner-to" class="ui-select"></select>
+              <button class="btn-blue-primary" id="btn-compute-route" type="button">Show Safe Driving Route</button>
+            </div>
+
+            <div class="hazard-report-box">
+              <h3>Report Roadblock / Avoid Zone (Where Not To Go)</h3>
+              <p class="planner-help">Click on the map to auto-fill Lat/Lon, then save to alert all consoles in the room.</p>
+              <form id="hazard-report-form" class="hazard-form">
+                <input type="text" id="haz-title" placeholder="Hazard title (e.g. Flooded Underpass)" required />
+                <input type="text" id="haz-reason" placeholder="Why avoid (e.g. Waterlogging, use bypass)" required />
+                <div class="hazard-coords-row">
+                  <input type="number" step="0.0001" id="haz-lat" placeholder="Lat (20.48)" required />
+                  <input type="number" step="0.0001" id="haz-lon" placeholder="Lon (85.86)" required />
+                  <input type="number" id="haz-radius" value="350" min="50" max="3000" title="Radius meters" />
+                </div>
+                <button class="btn-danger-sm" type="submit">Pin Red Avoid Zone</button>
+              </form>
+            </div>
+
+            <div class="layer-toggle-box">
+              <h3>Map Layers</h3>
+              <label class="check-row"><input type="checkbox" id="chk-layer-safe" checked /> <span>Safe Driving Routes (Blue/Green)</span></label>
+              <label class="check-row"><input type="checkbox" id="chk-layer-avoid" checked /> <span>Where Not To Go (Red Zones)</span></label>
+              <label class="check-row"><input type="checkbox" id="chk-layer-fire" checked /> <span>Fire &amp; Hazmat Stations</span></label>
+              <label class="check-row"><input type="checkbox" id="chk-layer-police" checked /> <span>Police / Highway Patrol</span></label>
+              <label class="check-row"><input type="checkbox" id="chk-layer-hospitals" checked /> <span>Trauma &amp; Burn Hospitals</span></label>
+            </div>
+
+            <div class="directions-box" id="planner-directions">
+              <h3>Turn-by-Turn Safe Path</h3>
+              <p class="muted-note">Pick a Start &amp; Destination above or select a live emergency.</p>
+            </div>
+
+            <div class="avoid-list-box">
+              <h3>Active Avoid / Danger Zones</h3>
+              <div id="avoid-zones-cards"></div>
+            </div>
+          </div>
+        </aside>
+
+        <section class="panel glass-3d route-map-stage">
+          <div class="panel-header">
+            <div>
+              <h2>Live OpenStreetMap Tactical Corridor</h2>
+              <p class="panel-caption">Blue/Green = Safe Route · Red = Avoid / Do Not Enter · Click map to pick hazard coordinates</p>
+            </div>
+            <div class="map-legend">
+              <span class="legend-item"><i class="dot-go"></i>Safe Path</span>
+              <span class="legend-item"><i class="dot-hosp"></i>Hospital</span>
+              <span class="legend-item"><i class="dot-avoid"></i>Where Not To Go</span>
+            </div>
+          </div>
+          <div class="full-leaflet-wrap" id="full-map"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         LAYER 3: HOSPITAL BEDS & TRAUMA CAPACITY DESK (PERSISTENT)
+         ================================================================ -->
+    <section class="layer-view" id="layer-beds">
+      <div class="panel glass-3d">
+        <div class="panel-header directory-header">
+          <div>
+            <h2>Hospital ICU &amp; Trauma Bed Capacity Desk</h2>
+            <p class="panel-caption">Real-time bed updates saved to SQLite and synced across all consoles in the room</p>
+          </div>
+          <div class="readiness-pill-group">
+            <span class="pill pill-green" id="beds-total-icu">Total ICU: --</span>
+            <span class="pill pill-blue" id="beds-total-trauma">Total Trauma: --</span>
+            <span class="pill pill-red" id="beds-readiness-pct">Corridor Readiness: --%</span>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="beds-grid" id="beds-management-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         LAYER 4: RESCUE UNITS DIRECTORY
+         ================================================================ -->
+    <section class="layer-view" id="layer-directory">
+      <div class="panel glass-3d directory-panel">
+        <div class="panel-header directory-header">
+          <div>
+            <h2>Hospitals, Fire, Police &amp; Ambulance Directory</h2>
+            <p class="panel-caption">Searchable offline &amp; standby directory with one-click copy and map locate</p>
+          </div>
+          <div class="directory-filters">
+            <input type="search" id="dir-search" placeholder="Search burn unit, CT scan, Cuttack..." />
+            <div class="filter-pills" id="dir-filter-pills">
+              <button class="filter-pill active" data-kind="all" type="button">All</button>
+              <button class="filter-pill" data-kind="hospital" type="button">Hospitals</button>
+              <button class="filter-pill" data-kind="fire" type="button">Fire</button>
+              <button class="filter-pill" data-kind="police" type="button">Police</button>
+              <button class="filter-pill" data-kind="ambulance" type="button">Ambulances</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="directory-grid" id="directory-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         LAYER 5: HARDWARE, GATEWAYS & MULTI-LANGUAGE CONNECTORS
+         ================================================================ -->
+    <section class="layer-view" id="layer-hardware">
+      <div class="hardware-grid">
+        <article class="panel glass-3d">
+          <div class="panel-header">
+            <div>
+              <h2>Live Telemetry Receiver &amp; Health</h2>
+              <p class="panel-caption">Real-time ingestion metrics from server</p>
+            </div>
+            <button class="btn-blue-soft" id="btn-refresh-metrics" type="button">Refresh Metrics</button>
+          </div>
+          <div class="panel-body" id="hardware-metrics-body">
+            <div class="ctx-rows" id="metrics-rows"></div>
+            <div class="subcard" style="margin-top:12px;">
+              <div class="subcard-header"><h3>Selected Incident Raw ECU Packet &amp; ACK</h3></div>
+              <pre class="alert-pre" id="raw-packet-inspector">No packet selected yet. Waiting for genuine ESP32-S3 or LoRa gateway transmission. </pre>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel glass-3d">
+          <div class="panel-header">
+            <div>
+              <h2>Multi-Language Hardware &amp; Gateway Connectors</h2>
+              <p class="panel-caption">Drop-in relays in C++ (ESP32-S3), PHP, JavaScript (Node.js), and Python</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="connector-tabs" id="connector-tabs">
+              <button class="filter-pill active" data-lang="cpp" type="button">C++ (ESP32-S3)</button>
+              <button class="filter-pill" data-lang="php" type="button">PHP Relay</button>
+              <button class="filter-pill" data-lang="js" type="button">JavaScript / Node</button>
+              <button class="filter-pill" data-lang="curl" type="button">Shell / cURL</button>
+            </div>
+            <pre class="alert-pre" id="connector-code-view" style="margin-top:10px;"></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         LAYER 6: GLOBAL EMERGENCY MODELS & PLAIN-ENGLISH GUIDE
+         ================================================================ -->
+    <section class="layer-view" id="layer-guide">
+      <div class="guide-grid">
+        <article class="panel glass-3d">
+          <div class="panel-header">
+            <div>
+              <h2>International Emergency Models Benchmark</h2>
+              <p class="panel-caption">ResQNet fuses best-in-class architecture across global highway safety standards</p>
+            </div>
+            <select id="global-model-select" class="ui-select" style="width:auto;">
+              <option value="IN-112">India · ERSS-112 + LoRa</option>
+              <option value="EU-ECALL">Europe · EU eCall (EN 16072)</option>
+              <option value="US-NG911">USA · NG911 / FirstNet</option>
+              <option value="JP-DCALL">Japan · D-Call Net</option>
+              <option value="DE-ADAC">Germany · ADAC Rescue Sheet</option>
+            </select>
+          </div>
+          <div class="panel-body">
+            <div class="global-models-cards" id="global-models-cards"></div>
+            <div class="subcard" style="margin-top:12px;">
+              <div class="subcard-header"><h3>Active Standard Protocol Export Preview</h3></div>
+              <pre class="alert-pre" id="global-export-preview"></pre>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel glass-3d">
+          <div class="panel-header">
+            <h2>Plain-English Guide &amp; Safety Color Key</h2>
+          </div>
+          <div class="panel-body">
+            <div class="guide-steps">
+              <div class="guide-step-item">
+                <span class="step-badge blue">1</span>
+                <div>
+                  <h4>Works Without Any Phone App</h4>
+                  <p>Hardware inside the vehicle detects crashes, rollovers, fuel vapor leaks, engine/battery heat, or manual SOS presses automatically.</p>
+                </div>
+              </div>
+              <div class="guide-step-item">
+                <span class="step-badge red">2</span>
+                <div>
+                  <h4>Protects Passengers &amp; Fights Fire</h4>
+                  <p>Smart airbags cushion occupants while 4-zone Nano-Foam &amp; cooling mist fight fire before help arrives.</p>
+                </div>
+              </div>
+              <div class="guide-step-item">
+                <span class="step-badge green">3</span>
+                <div>
+                  <h4>Shows Where To Go &amp; Where Not To Go</h4>
+                  <p>Real OpenStreetMap street routing guides ambulances and fire trucks along safe roads while keeping crews out of red hazard zones.</p>
+                </div>
+              </div>
+            </div>
+            <div class="color-key-list" style="margin-top:12px;">
+              <div class="color-key-item red"><strong>Red</strong><span>Fire danger, crash pin, or roadblocks you must avoid.</span></div>
+              <div class="color-key-item blue"><strong>Blue</strong><span>Safe ambulance approach, police control, and command tools.</span></div>
+              <div class="color-key-item green"><strong>Green</strong><span>Hospital transfer route, safe status, and confirmed emergency beds. </span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         LAYER 7: 3D VIRTUAL TWIN & SENSOR TELEMETRY LAB
+         ================================================================ -->
+    <section class="layer-view" id="layer-twin">
+      <div class="twin-layout">
+        <section class="panel glass-3d twin-stage-panel">
+          <div class="panel-header">
+            <div>
+              <h2>3D Virtual Vehicle Twin — Interactive CAD &amp; Physics</h2>
+              <p class="panel-caption">Drag anywhere to rotate 360&deg;, scroll to zoom, explode chassis layers, or inspect safety zones</p>
+            </div>
+            <div class="twin-toolbar">
+              <button class="btn-blue-soft twin-cam-btn" data-cam="iso" type="button">3/4 Isometric</button>
+              <button class="btn-blue-soft twin-cam-btn" data-cam="top" type="button">Top X-Ray</button>
+              <button class="btn-blue-soft twin-cam-btn" data-cam="side" type="button">Side Cutaway</button>
+              <button class="btn-blue-soft twin-cam-btn" data-cam="front" type="button">Engine Front</button>
+              <button class="btn-blue-soft twin-cam-btn" data-cam="under" type="button">EV Pack</button>
+              <button class="btn-danger-sm" id="btn-twin-explode" type="button">Explode 3D Layers</button>
+            </div>
+          </div>
+          <div class="twin-webgl-wrap">
+            <div id="twin-3d-webgl" class="twin-webgl-mount"></div>
+            <div class="twin-phase-dock" id="twin-phase-dock">
+              <button class="phase-btn active" data-phase="cruise" type="button">1. Cruise</button>
+              <button class="phase-btn" data-phase="impact" type="button">2. Impact Roll</button>
+              <button class="phase-btn" data-phase="airbags" type="button">3. Airbags</button>
+              <button class="phase-btn" data-phase="foam" type="button">4. 4-Zone Foam</button>
+              <button class="phase-btn" data-phase="rescue" type="button">5. Rescue Lock</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel glass-3d">
+          <div class="panel-header">
+            <div>
+              <h2>ECU Hardware Pin &amp; Zone Map</h2>
+              <p class="panel-caption">ESP32-S3 DevKitC-1 v3.2 Telemetry Matrix</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="ctx-rows" id="twin-sensor-matrix"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         LAYER 8: LIVE OPERATIONS & CORRIDOR READINESS DECK
+         ================================================================ -->
+    <section class="layer-view" id="layer-ops">
+      <div class="ops-grid">
+        <article class="panel glass-3d">
+          <div class="panel-header">
+            <div>
+              <h2>Multi-Agency Corridor Readiness Matrix</h2>
+              <p class="panel-caption">Live operational capacity across Fire, Police, EMS, Hospitals &amp; Hazards</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="ops-matrix" id="ops-readiness-matrix"></div>
+          </div>
+        </article>
+
+        <article class="panel glass-3d">
+          <div class="panel-header">
+            <div>
+              <h2>Unified Room &amp; Dispatch Timeline</h2>
+              <p class="panel-caption">Real-time chronological stream of corridor events and room broadcasts</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="ops-timeline" id="ops-unified-timeline"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- PRINTABLE HANDOVER MODAL -->
+  <div class="modal-backdrop" id="handover-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="handover-modal-title">
+      <div class="modal-header">
+        <div>
+          <span class="rwb-badge">RESQNET HANDOVER BRIEF</span>
+          <h2 id="handover-modal-title">Emergency Summary Sheet</h2>
+        </div>
+        <button class="modal-close-btn" id="btn-close-handover" type="button">&times;</button>
+      </div>
+      <div class="modal-body" id="handover-modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn-outline-slate" id="btn-copy-handover" type="button">Copy Summary Text</button>
+        <button class="btn-blue-primary" id="btn-print-handover" type="button">Print Handover Sheet</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/vendor/three/three.min.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/bg3d.js"></script>
+  <script src="/js/car3d.js"></script>
+  <script src="/js/tilt3d.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
