@@ -2,7 +2,7 @@
 
 **Description.** ResQNet is a road-safety hackathon prototype for reviewing vehicle incident signals and coordinating post-crash response. It combines a Python and SQLite backend, a browser command console, a 3D vehicle view, and live updates for operators.
 
-[Public project overview](https://lordvictor9.github.io/Rescuneet/) · [Source repository](https://github.com/lordvictor9/Rescuneet) · [Demo and pitch guide](docs/demo-and-pitch.md)
+[Public project overview](https://lordvictor9.github.io/Rescuneet/) · [Source repository](https://github.com/lordvictor9/Rescuneet) · [Watch the demo video](https://drive.google.com/file/d/1xUNmaTxUtEwvLWk4Kn2NaHmtqtJYtZSD/view?usp=drivesdk) · [Demo and pitch guide](docs/demo-and-pitch.md)
 
 ![Concept illustration of a road incident and response hub](assets/resqnet-overview.svg)
 
@@ -51,6 +51,12 @@ An engineering team could prepare a supervised pilot with an authorised emergenc
 Costs exclude staff time, vehicle integration, connectivity plans, hosting, certification and maintenance. The supplied repository contains software and relay examples. It does not include validated vehicle firmware or certified hardware.
 
 ## How it works
+
+### Console features
+
+The eight console areas cover the command center, 3D car and route map, hospital beds, rescue directory, hardware and gateways, global models and guide, 3D virtual twin, and operations deck. The backend receives reports, maintains incident records and streams updates to these views.
+
+The team describes an ESP32-S3 Rev 3.2 hardware design with sensors, UPS and LoRa/LTE firmware. The repository includes gateway relay examples. The schematic and firmware files are not part of this software package.
 
 ```text
 Synthetic client / vehicle gateway
@@ -104,10 +110,21 @@ Reproduce with `python -m unittest discover -s tests -v` and `python tests/bench
 
 ## Demo video and pitch
 
-Follow the [recording and pitch guide](docs/demo-and-pitch.md) to capture a working demo in at most two minutes. Upload the video to Google Drive and enable evaluator viewing access. The video link is pending. The [idea brief](docs/ResQNet-Idea.pdf) and [nine-slide pitch](docs/ResQNet-Pitch.pdf) are ready for review. The pitch deck should include novelty, theme, architecture, evidence, costs, results, limitations, impact and verified team contributions.
+Watch the [ResQNet demo video](https://drive.google.com/file/d/1xUNmaTxUtEwvLWk4Kn2NaHmtqtJYtZSD/view?usp=drivesdk). The [idea brief](docs/ResQNet-Idea.pdf) and [nine-slide pitch](docs/ResQNet-Pitch.pdf) are available for review. The [recording and pitch guide](docs/demo-and-pitch.md) explains the local walkthrough. The video should be no longer than two minutes. Confirm evaluator viewing access in Google Drive before submitting.
+
+## Core team and ownership
+
+| Team member | Area | Contributions |
+| --- | --- | --- |
+| Bhabesh Kumar Lenka | Hardware and firmware | ESP32-S3 Rev 3.2 schematic, sensors, UPS and LoRa/LTE firmware |
+| Subhojeet Kumar Nayak | Backend engineering | Telemetry ingestion API, SQLite persistence and ACK deduplication |
+| Soumya Sidhathara Sahoo | Backend engineering | Multi-agency coordination logic, RouteSync routing and hospital state workflow |
+| Varun Kumar | Frontend and visualization | Eight-layer web console, Three.js 3D virtual twin, Leaflet maps and internationalisation |
+
+Ownership is provided by the team. This repository contains the Python service, browser console and gateway examples. The hardware schematic and firmware source were not included in the supplied software package.
 
 ## Credits and source provenance
 
 The backend was supplied directly. Frontend, connectors and tests were recovered from the supplied source PDF. Leaflet and Three.js are included with their upstream licences. Routing may use [OSRM](https://project-osrm.org/) and map data may use [OpenStreetMap](https://www.openstreetmap.org/copyright). Review external service terms and attribution before deployment. The concept illustration is original to this repository.
 
-Challenge details are available on the [Road Safety Hackathon 2027 listing](https://unstop.com/hackathons/road-safety-innovation-challenge-and-hackathon-2027-iit-madras-1849206/amp). Confirm team names and individual contributions in the submission form.
+Challenge details are available on the [Road Safety Hackathon 2027 listing](https://unstop.com/hackathons/road-safety-innovation-challenge-and-hackathon-2027-iit-madras-1849206/amp).
