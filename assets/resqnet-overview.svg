@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 570" role="img" aria-labelledby="title desc">
+  <title id="title">ResQNet road safety overview</title>
+  <desc id="desc">An isometric road corridor with a vehicle, an incident marker, and connected response locations. Concept illustration.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#08172b"/><stop offset="1" stop-color="#123b50"/></linearGradient>
+    <linearGradient id="land" x2="1" y2="1"><stop stop-color="#24546a"/><stop offset="1" stop-color="#123144"/></linearGradient>
+    <linearGradient id="road" x2="0" y2="1"><stop stop-color="#203046"/><stop offset="1" stop-color="#111c2e"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#72cbd0" stroke-opacity=".11"/></pattern>
+    <filter id="glow"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <rect width="1200" height="570" rx="24" fill="url(#bg)"/><rect width="1200" height="570" rx="24" fill="url(#grid)"/>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="55" y="65" font-size="15" letter-spacing="3" fill="#64d9cd" font-weight="700">RESQNET  /  SYSTEM CONCEPT</text>
+    <text x="55" y="112" font-size="38" fill="#f2f8ff" font-weight="700">Road safety intelligence</text>
+    <text x="55" y="145" font-size="19" fill="#adc6d6">From vehicle signal to coordinated response</text>
+  </g>
+  <path d="M145 370 650 166 1110 342 601 551Z" fill="#0b2639" stroke="#38677a" stroke-width="2"/>
+  <path d="M145 352 650 148 1110 324 601 533Z" fill="url(#land)" stroke="#427589" stroke-width="2"/>
+  <g stroke="#548396" opacity=".45" fill="none" stroke-width="1.5">
+    <path d="M220 321 676 498M302 289 757 466M385 255 839 432M467 222 920 399M550 189 1002 365"/>
+    <path d="M227 384 730 179M310 416 813 211M393 448 895 243M476 480 978 275M558 513 1060 307"/>
+  </g>
+  <path d="M205 375 718 169 821 208 308 416Z" fill="url(#road)" stroke="#577c90" stroke-width="3"/>
+  <path d="M254 394 768 188" stroke="#d7e4e6" stroke-width="3" stroke-dasharray="20 16"/>
+  <path d="M289 406 797 202" stroke="#43d6c2" stroke-width="3" opacity=".7"/>
+  <g stroke="#55e4d0" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M521 277 647 326 837 253 917 281" stroke-dasharray="8 8"/>
+    <path d="M647 326 777 378 901 329" stroke-dasharray="8 8"/>
+  </g>
+  <g transform="translate(460 266)">
+    <ellipse cx="46" cy="41" rx="58" ry="13" fill="#081421" opacity=".65"/>
+    <path d="M0 16 61 -9 91 2 30 28Z" fill="#70e1d4" stroke="#a7fff0" stroke-width="2"/>
+    <path d="M0 16V29L30 41V28Z" fill="#148c88"/><path d="M30 28 91 2V15L30 41Z" fill="#20aea7"/>
+    <path d="M17 10 42 -8 67 -1 48 15Z" fill="#17465d" stroke="#75c3d0" stroke-width="2"/>
+    <path d="M42 -8 58 -14 81 -5 67 -1Z" fill="#4f9caa"/>
+    <ellipse cx="39" cy="33" rx="7" ry="9" fill="#091526"/><ellipse cx="77" cy="17" rx="7" ry="9" fill="#091526"/>
+  </g>
+  <g transform="translate(650 323)"><circle r="19" fill="#fa725e" opacity=".35" filter="url(#glow)"/><circle r="12" fill="#ff725e" stroke="#ffe6dd" stroke-width="3"/><path d="M0 -6V1M0 5v1" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+  <g transform="translate(920 281)"><path d="M0 0C-5 -13 -17 -21 -17 -34a17 17 0 0 1 34 0C17 -21 5 -13 0 0Z" fill="#58d9c9" stroke="#b4fff2" stroke-width="2"/><circle cy="-34" r="6" fill="#12455b"/></g>
+  <g transform="translate(893 324)"><path d="M-28 -20 10 -35 41 -23 3 -8Z" fill="#a4d2d8"/><path d="M-28 -20V8L3 20V-8Z" fill="#3c788b"/><path d="M3 -8 41 -23V5L3 20Z" fill="#5198a7"/><path d="M17 -4 25 -7V-15L32 -18V-10L39 -13V-5L32 -2V6L25 9V1L17 4Z" fill="#e9ffff"/></g>
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">
+    <rect x="421" y="207" width="134" height="28" rx="14" fill="#10283a" stroke="#4ca99f"/><text x="488" y="226" fill="#8fe9da" text-anchor="middle">VEHICLE</text>
+    <rect x="594" y="360" width="126" height="28" rx="14" fill="#392d38" stroke="#d46c5d"/><text x="657" y="379" fill="#ffc0ad" text-anchor="middle">INCIDENT</text>
+    <rect x="953" y="247" width="170" height="28" rx="14" fill="#10283a" stroke="#4ca99f"/><text x="1038" y="266" fill="#8fe9da" text-anchor="middle">RESPONSE HUB</text>
+  </g>
+  <text x="55" y="540" font-family="Segoe UI,Arial,sans-serif" font-size="12" letter-spacing="1.5" fill="#8daebf">HACKATHON PROTOTYPE  ·  CONCEPT ILLUSTRATION</text>
+</svg>
