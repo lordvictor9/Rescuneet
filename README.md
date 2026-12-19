@@ -2,6 +2,8 @@
 
 **Road Safety – 3D Crash Intelligence and Emergency Response Platform**
 
+[Open the public project overview](https://lordvictor9.github.io/Rescuneet/) · [Browse source code](https://github.com/lordvictor9/Rescuneet)
+
 ResQNet is a hackathon prototype for turning vehicle incident signals into a shared view for emergency-response coordination. It combines a Python and SQLite backend with a browser command console, a 3D vehicle view, and live incident updates.
 
 ![Concept illustration of a vehicle, road incident and response hub](assets/resqnet-overview.svg)
