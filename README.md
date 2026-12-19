@@ -1,28 +1,74 @@
-# ResQNet 3D
+# ResQNet 3D — Road Safety Intelligence and Emergency Response
 
-**Road Safety – 3D Crash Intelligence and Emergency Response Platform**
+**Description.** ResQNet is a road-safety hackathon prototype for reviewing vehicle incident signals and coordinating post-crash response. It combines a Python and SQLite backend, a browser command console, a 3D vehicle view, and live updates for operators.
 
-[Open the public project overview](https://lordvictor9.github.io/Rescuneet/) · [Browse source code](https://github.com/lordvictor9/Rescuneet)
+[Public project overview](https://lordvictor9.github.io/Rescuneet/) · [Source repository](https://github.com/lordvictor9/Rescuneet) · [Demo and pitch guide](docs/demo-and-pitch.md)
 
-ResQNet is a hackathon prototype for turning vehicle incident signals into a shared view for emergency-response coordination. It combines a Python and SQLite backend with a browser command console, a 3D vehicle view, and live incident updates.
+![Concept illustration of a road incident and response hub](assets/resqnet-overview.svg)
 
-![Concept illustration of a vehicle, road incident and response hub](assets/resqnet-overview.svg)
+## 1. Theme
 
-## Project overview
+**Emergency Care that Saves Crash Victims** is the best fit among the challenge's three themes. ResQNet focuses on post-crash information sharing, response coordination and receiving-facility readiness. The proposed NH-16 corridor also relates to rural and highway safety, but emergency care is the primary theme.
 
-After a road incident, responders may need to reconcile location, vehicle information, and receiving-facility readiness. ResQNet explores a single workspace for reviewing those details and recording coordination decisions.
+## 2. Problem definition
 
-## Prototype features
+After a road crash, responders may need to assemble the location, vehicle context and hospital readiness from separate sources. Incomplete or repeated reports can make it harder to maintain a shared incident picture. ResQNet explores how a single, auditable workspace could support timely human coordination.
 
-- Accepts JSON incident telemetry and compact gateway frames.
-- Stores incidents in SQLite and deduplicates repeated incident IDs.
-- Streams updates to the command console using Server-Sent Events.
-- Presents a 3D vehicle view, corridor map, and coordination workflows.
-- Includes hospital readiness, incident notes, route estimates, and optional gateway relay examples.
+## 3. Road users and place
 
-## Run locally
+The initial scenario is the NH-16 Cuttack–Bhubaneswar corridor in Odisha, including nearby rural links. Vehicle occupants, motorcyclists, pedestrians and other injured road users may need help after a crash, especially where connectivity is uneven. The software currently models vehicle-originated reports, so people without a reporting device may be missed. The corridor configuration is illustrative and has not been validated by local agencies.
 
-Use Python 3.10 or newer and a modern browser. From the repository root, run the following commands in PowerShell.
+## 4. Proposed solution
+
+The prototype accepts incident telemetry over HTTP or a compact gateway frame, stores records, detects duplicate retries and streams updates to a browser console. Operators can review a 3D vehicle view, map context, estimated information, incident notes and hospital readiness. Optional gateway relay examples are included. These are software workflows for human review. The prototype has no authority to dispatch real services.
+
+## 5. Novelty
+
+The contribution is the combination of a persistent incident record, duplicate handling, evidence labels and coordination updates in one open prototype. A 3D view provides context alongside the map and timeline. Compared with a manual handoff between separate records, this design aims to reduce repeated data entry and make updates easier to review. A comparative field study has not yet been completed.
+
+## 6. Road safety impact
+
+The target outcome is faster, more consistent post-crash coordination. A supervised pilot should measure time from incident receipt to operator acknowledgement, time to receiving-facility readiness, duplicate rate, missing-location rate and false alerts. Compare with the existing workflow using matched scenarios. Track adverse outcomes and review errors with responders. No reduction in injuries or deaths has been demonstrated.
+
+## 7. Evidence
+
+- India's Ministry of Road Transport and Highways reported **487,707 road accidents, 177,175 deaths and 471,441 injuries** in 2024. These are national figures from State and Union Territory police reports. They do not establish the effectiveness of ResQNet. [Road Accidents in India 2024, section 1](https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%20-%202024.pdf)
+- WHO estimated **1.19 million** road traffic deaths worldwide in 2021 in its 2023 report. More than half of fatalities were among pedestrians, cyclists and motorcyclists. [WHO Global Status Report on Road Safety 2023](https://www.who.int/publications/b/68866)
+- The included tests use synthetic incident data. No field dataset, patient records, clinical validation or real agency pilot was used. Corridor locations, bed counts and thresholds are demonstration configuration.
+
+## 8. Feasibility and rough cost
+
+An engineering team could prepare a supervised pilot with an authorised emergency control room, hospital representatives and road-safety partners. Start with a laptop and synthetic reports. Production use would require security, privacy, clinical, legal, connectivity and safety reviews.
+
+| Item | Indicative cost (INR) | Basis |
+| --- | ---: | --- |
+| Python, SQLite and local browser | ₹0 incremental licence cost | Existing computer assumed |
+| Optional ESP32-S3 development board | About ₹600 | [Robo Bazar listing](https://robobazar.in/product/esp32-s3-devkit-n16r8-development-board/), checked December 2026 |
+| Optional GNSS and communications modules | ₹900–₹2,500 | Planning allowance, obtain quotes |
+| Power supply, enclosure and cabling | ₹500–₹1,500 | Planning allowance |
+| Small bench prototype | About ₹2,000–₹6,000 | Rounded estimate including contingency |
+
+Costs exclude staff time, vehicle integration, connectivity plans, hosting, certification and maintenance. The supplied repository contains software and relay examples. It does not include validated vehicle firmware or certified hardware.
+
+## How it works
+
+```text
+Synthetic client / vehicle gateway
+              |
+          HTTP intake
+              |
+     Python incident service
+        |              |
+    SQLite          SSE updates
+                       |
+                Browser console
+```
+
+`server.py` handles HTTP and live events. `db.py` stores incidents and audit information. `dispatch.py` normalises inputs and prepares coordination estimates. `config.json` contains the sample corridor, facilities and thresholds. `static/` contains the console, map and 3D views. `connectors/` contains optional PHP and Node.js relays. `tests/` contains the integration suite and benchmark.
+
+## Setup and run
+
+Use Python 3.10 or newer and a modern browser. From the repository root in PowerShell:
 
 ```powershell
 $env:RESQNET_HOST = '127.0.0.1'
@@ -30,61 +76,38 @@ $env:RESQNET_PORT = '8080'
 python server.py
 ```
 
-Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The Python backend uses the standard library and SQLite. Stop the server with `Ctrl+C`.
+Open `http://127.0.0.1:8080`. In a second terminal, run `python examples/send_demo.py` to send a synthetic incident and retry. Watch the console update. Stop the server with `Ctrl+C`. The local database is `resqnet.db`. Use a fresh project copy for a clean demo.
 
-The console references local Leaflet and Three.js assets under `static/vendor/`. These libraries were absent from the supplied package. Add compatible, trusted releases and their license notices at the paths referenced by `static/index.html` before using map and 3D features. Until then, those views may be unavailable.
+The console uses Leaflet 1.9.4 and Three.js 0.147.0 under `static/vendor/`. See their included licences. Map tiles and live routing may require internet access. Routing falls back to an estimate when the external service is unavailable.
 
-## Verify
+## Results and failure conditions
 
-```bash
-python -m unittest discover -s tests -v
-```
+The following results were measured locally on 19 December 2026. They describe software behaviour under controlled conditions.
 
-The integration suite uses a temporary local server and database. Seven tests passed during preparation of this repository.
-
-## Source layout
-
-```text
-config.json                 Demo corridor and response configuration
-server.py                   HTTP server and event stream
-db.py                       SQLite persistence
-dispatch.py                 Incident and coordination logic
-static/index.html           Command console
-static/css/styles.css       Console styles
-static/js/                  Console, 3D views and translations
-connectors/                 Optional PHP and Node.js gateway relays
-tests/test_resqnet.py         Integration tests
-assets/resqnet-overview.svg  Concept illustration
-index.html                  Public project overview for GitHub Pages
-```
-
-## API overview
-
-| Method | Route | Purpose |
+| Test | Result | Conditions |
 | --- | --- | --- |
-| POST | `/api/v1/telemetry/incident` | Receive an incident packet |
-| GET | `/api/v1/incidents` | Retrieve incidents and summary metrics |
-| GET | `/api/v1/stream` | Subscribe to live updates |
-| GET | `/api/v1/config` | Read corridor configuration |
-| POST | `/api/v1/incidents/{incident_id}/hospital-state` | Update hospital workflow state |
-| POST | `/api/v1/incidents/{incident_id}/reroute` | Recalculate a receiving-facility assignment |
-| POST | `/api/v1/incidents/{incident_id}/suppression` | Record an operator status update |
+| Integration suite | 7/7 passed | Temporary SQLite database and local HTTP server |
+| New incident intake | 25/25 accepted | Sequential synthetic JSON requests |
+| Duplicate retry | 25/25 deduplicated | Same incident ID submitted twice |
+| New request latency | Median 45.85 ms, p95 68.84 ms | Localhost, 25 requests, external routing forced offline |
+| Missing ID or coordinates | HTTP 400 in both cases | Deliberately incomplete requests |
 
-## Configuration and safety
+Reproduce with `python -m unittest discover -s tests -v` and `python tests/benchmark_resqnet.py --count 25`. Timing varies by machine. The benchmark does not measure crash-detection accuracy or emergency response time.
 
-`config.json` contains demonstration corridor data. Contact numbers and external webhook destinations have been cleared for public sharing. Review all locations and thresholds before adapting the prototype. The optional connectors take their endpoint from `RESQNET_ENDPOINT`.
+### Known limitations
 
-**Demonstration only.** This project is not certified for emergency dispatch, medical triage, vehicle control, or fire suppression. Operator authentication is disabled in the supplied configuration. Keep the server on localhost, use synthetic data, and do not connect it to real response systems or safety-critical hardware. Production deployment would require independent engineering, security, clinical, and regulatory review.
+- Missing location prevents intake. Incorrect sensor readings, unsupported devices and network loss can prevent or distort an alert.
+- Night, rain, rural radio coverage and real crashes have not been field-tested. No sensitivity, specificity or clinical accuracy is established.
+- Offline routes are estimates and may cross inaccessible roads. Live hospital capacity and actual travel times require authorised data feeds.
+- Operator authentication is disabled in the supplied configuration. The server is for localhost demonstrations only. Do not expose it publicly or connect it to real emergency or safety-critical systems.
+- The public overview is static. The interactive console needs the local Python server. Hindi and Odia translations use English fallback after PDF recovery. Review recovered source and translations before release.
 
-## Source provenance
+## Demo video and pitch
 
-The Python backend files were supplied directly. The frontend, connectors, and tests were recovered from the supplied source PDF. Damaged Hindi and Odia translation entries use English fallback, as do affected Arabic entries. Review these translations and recovered files against the original source before release.
+Follow the [recording and pitch guide](docs/demo-and-pitch.md) to capture a working demo in at most two minutes. Upload the video to Google Drive and enable evaluator viewing access. The video link is pending. The [idea brief](docs/ResQNet-Idea.pdf) and [nine-slide pitch](docs/ResQNet-Pitch.pdf) are ready for review. The pitch deck should include novelty, theme, architecture, evidence, costs, results, limitations, impact and verified team contributions.
 
-## Reviewer walkthrough
+## Credits and source provenance
 
-1. Read the architecture and run the integration tests.
-2. Start the server on localhost and open the command console.
-3. Review the incident workflow using synthetic test data. The console starts in standby without fabricated incidents.
-4. Inspect `server.py`, `db.py`, and `dispatch.py` for the backend flow.
+The backend was supplied directly. Frontend, connectors and tests were recovered from the supplied source PDF. Leaflet and Three.js are included with their upstream licences. Routing may use [OSRM](https://project-osrm.org/) and map data may use [OpenStreetMap](https://www.openstreetmap.org/copyright). Review external service terms and attribution before deployment. The concept illustration is original to this repository.
 
-The public overview is available through GitHub Pages when enabled. The interactive command console requires the local Python server.
+Challenge details are available on the [Road Safety Hackathon 2027 listing](https://unstop.com/hackathons/road-safety-innovation-challenge-and-hackathon-2027-iit-madras-1849206/amp). Confirm team names and individual contributions in the submission form.
