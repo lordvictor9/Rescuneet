@@ -1,0 +1,305 @@
+{
+  "corridor": {
+    "name": "NH-16 Cuttack-Bhubaneswar Rural & Highway Trauma Corridor",
+    "region_code": "IN-OD-NH16",
+    "road_factor": 1.24,
+    "average_speeds_kmph": {
+      "fire_tender": 58.0,
+      "police_patrol": 68.0,
+      "ambulance_route_a": 62.0,
+      "ambulance_route_b": 56.0
+    }
+  },
+  "thresholds": {
+    "crash": {
+      "high_g_trigger_g": 8.0,
+      "severe_impact_g": 16.0,
+      "rollover_angle_deg": 45.0
+    },
+    "fire_and_fuel": {
+      "fuel_vapor_warn_ppm": 300.0,
+      "fuel_vapor_critical_ppm": 650.0,
+      "temp_overheat_warn_c": 95.0,
+      "temp_critical_c": 118.0,
+      "temp_rise_rate_10s_warn_c": 6.0,
+      "ev_battery_warn_c": 60.0,
+      "ev_battery_critical_c": 85.0
+    },
+    "ups_low_voltage_v": 3.55
+  },
+  "fire_stations": [
+    {
+      "id": "FS-01",
+      "name": "Tangi-Choudwar Fire & Hazmat Station",
+      "phone": "",
+      "radio_channel": "",
+      "lat": 20.5318,
+      "lon": 85.9102,
+      "capabilities": [
+        "HAZMAT_FOAM",
+        "HYDRAULIC_EXTRACTION",
+        "HIGHWAY_TENDER"
+      ]
+    },
+    {
+      "id": "FS-02",
+      "name": "Cuttack Central Fire & Rescue HQ",
+      "phone": "",
+      "radio_channel": "",
+      "lat": 20.4649,
+      "lon": 85.8793,
+      "capabilities": [
+        "HAZMAT_FOAM",
+        "EV_THERMAL_RESPONSE",
+        "HEAVY_RESCUE"
+      ]
+    },
+    {
+      "id": "FS-03",
+      "name": "Bhubaneswar North Fire & Hazmat Unit",
+      "phone": "",
+      "radio_channel": "",
+      "lat": 20.3496,
+      "lon": 85.8189,
+      "capabilities": [
+        "HAZMAT_FOAM",
+        "EV_THERMAL_RESPONSE",
+        "CHEMICAL_CONTAINMENT"
+      ]
+    }
+  ],
+  "police_stations": [
+    {
+      "id": "PS-01",
+      "name": "NH-16 Manguli Highway Patrol Post",
+      "phone": "",
+      "radio_channel": "",
+      "lat": 20.5172,
+      "lon": 85.9015,
+      "jurisdiction": "NH-16 North Corridor"
+    },
+    {
+      "id": "PS-02",
+      "name": "Jagatpur Highway Police & Traffic Control",
+      "phone": "",
+      "radio_channel": "",
+      "lat": 20.4914,
+      "lon": 85.8938,
+      "jurisdiction": "Mahanadi Bridge & Expressway"
+    },
+    {
+      "id": "PS-03",
+      "name": "Chandaka Rural & Highway Interceptor Unit",
+      "phone": "",
+      "radio_channel": "",
+      "lat": 20.3885,
+      "lon": 85.7921,
+      "jurisdiction": "Bypass & Rural Feeder Roads"
+    }
+  ],
+  "ambulance_bases": [
+    {
+      "id": "AMB-108-04",
+      "callsign": "108-ALS-CUTTACK-04",
+      "lat": 20.4792,
+      "lon": 85.8624,
+      "vehicle_type": "ALS Cardiac & Trauma Ambulance"
+    },
+    {
+      "id": "AMB-108-09",
+      "callsign": "108-ALS-PATIA-09",
+      "lat": 20.3542,
+      "lon": 85.8238,
+      "vehicle_type": "ALS Burn & Trauma Unit"
+    },
+    {
+      "id": "AMB-108-12",
+      "callsign": "108-BLS-ATHAGARH-12",
+      "lat": 20.5198,
+      "lon": 85.6425,
+      "vehicle_type": "Rural Rapid Response Ambulance"
+    }
+  ],
+  "hospitals": [
+    {
+      "id": "HOSP-SCB",
+      "name": "SCB Medical College & Trauma Center",
+      "lat": 20.4718,
+      "lon": 85.8879,
+      "trauma_level": "LEVEL-1 TRAUMA",
+      "burn_level": "LEVEL-1 BURN UNIT",
+      "available_icu_beds": 6,
+      "available_trauma_beds": 11,
+      "facilities": [
+        "CT_SCAN_24X7",
+        "NEUROSURGERY",
+        "BURN_ICU",
+        "BLOOD_BANK",
+        "ORTHOPEDIC_OT"
+      ],
+      "whatsapp_number": "",
+      "sms_number": "",
+      "voice_escalation_number": "",
+      "webhook_url": ""
+    },
+    {
+      "id": "HOSP-AIIMS",
+      "name": "AIIMS Bhubaneswar Trauma & Emergency",
+      "lat": 20.2321,
+      "lon": 85.7751,
+      "trauma_level": "LEVEL-1 TRAUMA",
+      "burn_level": "LEVEL-1 BURN UNIT",
+      "available_icu_beds": 8,
+      "available_trauma_beds": 14,
+      "facilities": [
+        "CT_SCAN_24X7",
+        "POLYTRAUMA_OT",
+        "BURN_ICU",
+        "CARDIOTHORACIC",
+        "BLOOD_BANK"
+      ],
+      "whatsapp_number": "",
+      "sms_number": "",
+      "voice_escalation_number": "",
+      "webhook_url": ""
+    },
+    {
+      "id": "HOSP-ASHWINI",
+      "name": "Ashwini Trauma & Multispecialty Hospital",
+      "lat": 20.4631,
+      "lon": 85.8294,
+      "trauma_level": "LEVEL-2 TRAUMA",
+      "burn_level": "STABILIZATION_UNIT",
+      "available_icu_beds": 4,
+      "available_trauma_beds": 7,
+      "facilities": [
+        "CT_SCAN_24X7",
+        "ORTHOPEDIC_OT",
+        "VENTILATOR_BAY",
+        "BLOOD_BANK"
+      ],
+      "whatsapp_number": "",
+      "sms_number": "",
+      "voice_escalation_number": "",
+      "webhook_url": ""
+    },
+    {
+      "id": "HOSP-KIMS",
+      "name": "KIMS Super Specialty & Burn Center",
+      "lat": 20.3533,
+      "lon": 85.8188,
+      "trauma_level": "LEVEL-1 TRAUMA",
+      "burn_level": "LEVEL-2 BURN UNIT",
+      "available_icu_beds": 5,
+      "available_trauma_beds": 9,
+      "facilities": [
+        "CT_SCAN_24X7",
+        "NEUROSURGERY",
+        "BURN_CARE",
+        "BLOOD_BANK"
+      ],
+      "whatsapp_number": "",
+      "sms_number": "",
+      "voice_escalation_number": "",
+      "webhook_url": ""
+    }
+  ],
+  "gateways": {
+    "webhook_timeout_seconds": 4,
+    "fire_dispatch_webhook_url": "",
+    "police_dispatch_webhook_url": "",
+    "whatsapp_business_api_url": "",
+    "sms_gateway_url": "",
+    "voice_escalation_url": "",
+    "operator_auth_required": false
+  },
+  "corridor_advisories": {
+    "avoid_zones": [
+      {
+        "id": "AVOID-MAHANADI-BRIDGE",
+        "title": "Mahanadi Old Bridge Bottleneck",
+        "reason": "Narrow 2-lane bridge — heavy truck queuing slows emergency vehicles. Use New NH-16 Parallel Span instead.",
+        "severity": "AVOID_CONGESTION",
+        "lat": 20.4835,
+        "lon": 85.8812,
+        "radius_m": 450,
+        "path": [
+          [
+            20.4875,
+            85.8798
+          ],
+          [
+            20.4835,
+            85.8812
+          ],
+          [
+            20.4785,
+            85.8828
+          ]
+        ]
+      },
+      {
+        "id": "AVOID-MANGULI-MERGE",
+        "title": "Manguli Heavy Freight Merge",
+        "reason": "High industrial truck turning zone — keep emergency lane clear on outer service road.",
+        "severity": "CAUTION_HEAVY_TRAFFIC",
+        "lat": 20.5142,
+        "lon": 85.8995,
+        "radius_m": 380,
+        "path": [
+          [
+            20.5178,
+            85.9012
+          ],
+          [
+            20.5142,
+            85.8995
+          ],
+          [
+            20.5105,
+            85.8972
+          ]
+        ]
+      },
+      {
+        "id": "AVOID-ATHAGARH-LOWLIGHT",
+        "title": "Athagarh Unlit Rural Bend",
+        "reason": "Sharp blind curve with poor rural lighting — reduce speed and avoid overtaking.",
+        "severity": "HAZARD_CURVE",
+        "lat": 20.511,
+        "lon": 85.724,
+        "radius_m": 400,
+        "path": [
+          [
+            20.5135,
+            85.719
+          ],
+          [
+            20.511,
+            85.724
+          ],
+          [
+            20.5082,
+            85.7295
+          ]
+        ]
+      }
+    ],
+    "safe_staging_points": [
+      {
+        "id": "STAGE-NH16-N",
+        "name": "NH-16 North Emergency Lay-By",
+        "lat": 20.5088,
+        "lon": 85.852,
+        "note": "Wide paved shoulder safe for ambulance staging & helicopter landing."
+      },
+      {
+        "id": "STAGE-PATIA-HUB",
+        "name": "Patia Highway Rescue Staging Area",
+        "lat": 20.362,
+        "lon": 85.8215,
+        "note": "Direct signal-free feeder to KIMS & Bhubaneswar North Fire Unit."
+      }
+    ]
+  }
+}
