@@ -24,7 +24,32 @@ The prototype accepts incident telemetry over HTTP or a compact gateway frame, s
 
 ## 5. Novelty
 
-The contribution is the combination of a persistent incident record, duplicate handling, evidence labels and coordination updates in one open prototype. A 3D view provides context alongside the map and timeline. Compared with a manual handoff between separate records, this design aims to reduce repeated data entry and make updates easier to review. A comparative field study has not yet been completed.
+### A crash signal is only the beginning — the integration is the novelty
+
+ResQNet proposes connecting vehicle safety context, rural communications and multi-agency coordination in one incident workflow. The software prototype records and displays information for human review. The four areas below separate the proposed hardware from the demonstrated backend.
+
+| Area | Concept | Status |
+| --- | --- | --- |
+| 01 · Multi-zone fire protection | Proposed monitoring and protection across the engine, fuel tank, EV battery and cabin areas. The concept names MQ-2/5, DS18B20, YG1006 and foam/aerosol protection. | Proposed hardware integration. No certified suppression system is included. |
+| 02 · Smart occupant safety | Proposed occupant-aware front and side curtain airbags and pretensioners, with seat count and optional wearable information. | Proposed hardware integration. The console can display supplied or estimated context. |
+| 03 · Coordinated responder alerts | Incident time, location and severity in a shared record for fire, police, ambulance and hospital coordination. | Backend coordination workflow is implemented. Live agency notifications require authorised integrations. Delivery time is not guaranteed. |
+| 04 · RuralConnect and RouteSync | Proposed LTE and LoRa connectivity with a microSD queue and acknowledgements, plus two route views for ambulance planning. The concept uses the India 865–867 MHz band. | Software supports compact frame intake, duplicate acknowledgement and route estimates. Device-side queuing and field coverage remain unverified. |
+
+The incident context uses evidence labels to distinguish observed, estimated and unavailable information. The map and 3D view support review of the same incident. A comparative field study has not been completed.
+
+### Comparison with common crash-alert approaches
+
+This is a qualitative comparison of typical approaches. Features vary by product, region and deployment. EU eCall includes a minimum set of data and an emergency call, so it should not be described as a location-only system.
+
+| Capability | Phone crash detection | Basic GPS / SOS | EU 112 eCall | ResQNet prototype |
+| --- | --- | --- | --- | --- |
+| Reporting device | Compatible phone or watch | Depends on device or manual input | In-vehicle system | Vehicle or gateway report |
+| Incident context | Location and crash alert, depending on product | Usually a location or distress signal | Standardised minimum data set | Extensible context with evidence labels |
+| Occupant and fire protection | Outside the typical phone alert scope | Outside the basic SOS scope | Vehicle safety systems may be separate | Integrated protection concept remains proposed |
+| Rural communications | Depends on device and service coverage | Depends on service coverage | Cellular emergency calling | LTE/LoRa concept; field coverage unverified |
+| Response coordination | Emergency services or contacts | Configured contact or service | Emergency call centre | Multi-agency workflow and hospital state tracking in software |
+
+Sources for comparison include [European Commission eCall](https://transport.ec.europa.eu/transport-themes/smart-mobility/road/its-directive-and-action-plan/interoperable-eu-wide-ecall_en), [Apple Crash Detection](https://support.apple.com/en-md/104959) and [LoRa Alliance regional parameters](https://lora-alliance.org/wp-content/uploads/2021/05/RP-2-1.0.3.pdf). The LoRa concept uses the India regional band as a planning reference. Local radio compliance and real-world performance require review.
 
 ## 6. Road safety impact
 
