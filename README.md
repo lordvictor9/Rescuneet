@@ -2,7 +2,7 @@
 
 **Description.** ResQNet is a road-safety hackathon prototype for reviewing vehicle incident signals and coordinating post-crash response. It combines a Python and SQLite backend, a browser command console, a 3D vehicle view, and live updates for operators.
 
-[Public project overview](https://lordvictor9.github.io/Rescuneet/) · [Source repository](https://github.com/lordvictor9/Rescuneet) · [Watch the demo video](https://drive.google.com/file/d/1xUNmaTxUtEwvLWk4Kn2NaHmtqtJYtZSD/view?usp=drivesdk) · [Demo and pitch guide](docs/demo-and-pitch.md)
+[Interactive browser demo](https://lordvictor9.github.io/Rescuneet/) · [Project overview](https://lordvictor9.github.io/Rescuneet/overview.html) · [Source repository](https://github.com/lordvictor9/Rescuneet) · [Watch the demo video](https://drive.google.com/file/d/1xUNmaTxUtEwvLWk4Kn2NaHmtqtJYtZSD/view?usp=drivesdk) · [Demo and pitch guide](docs/demo-and-pitch.md)
 
 ![Concept illustration of a road incident and response hub](assets/resqnet-overview.svg)
 
@@ -17,7 +17,15 @@
 | Run the isolated scenario | `python examples/judge_demo.py` |
 | Review the pitch | [Nine-slide pitch](docs/ResQNet-Pitch.pdf) |
 
-The scenario starts a temporary local database and prints the console URL. Use `--port 8081` if port 8080 is occupied. Stop with Ctrl+C. The public overview is static and the interactive console runs locally.
+The scenario starts a temporary local database and prints the console URL. Use `--port 8081` if port 8080 is occupied. Stop with Ctrl+C. The public browser demo uses synthetic data and a browser-only adapter. The Python console below runs the actual backend locally.
+
+## Public browser demo
+
+The public page uses the recovered console HTML, CSS, 3D views, maps and eight workspace tabs. It loads one synthetic incident so reviewers can explore the interface. Hospital readiness, notes, room messages, bed counts and map reports are stored in the current browser session. Use **Reset demo** to restore the sample.
+
+The browser adapter does not connect to the Python service, other users, emergency agencies or vehicle equipment. Equipment actions are unavailable. Routes are illustrative estimates and map tiles require internet access. The highway backdrop is an original SVG replacement for the image referenced by the source, which was not included in the PDF. Hindi and Odia use English fallback in the recovered source.
+
+To check the adapter with Node.js 18 or newer, run `node --test tests/test_browser_adapter.cjs`. The synthetic fixture can be regenerated with `python demo/generate_fixture.py`. The original local service and its integration tests remain available below.
 
 ## 1. Theme
 
@@ -146,7 +154,7 @@ Reproduce with `python -m unittest discover -s tests -v` and `python tests/bench
 - Night, rain, rural radio coverage and real crashes have not been field-tested. No sensitivity, specificity or clinical accuracy is established.
 - Offline routes are estimates and may cross inaccessible roads. Live hospital capacity and actual travel times require authorised data feeds.
 - Operator authentication is disabled in the supplied configuration. The server is for localhost demonstrations only. Do not expose it publicly or connect it to real emergency or safety-critical systems.
-- The public overview is static. The interactive console needs the local Python server. Hindi and Odia translations use English fallback after PDF recovery. Review recovered source and translations before release.
+- The public browser demo uses a local adapter and synthetic data. It cannot provide live telemetry or shared room synchronization. Use the local Python server for backend workflows. Hindi and Odia translations use English fallback after PDF recovery.
 
 ## Demo video and pitch
 

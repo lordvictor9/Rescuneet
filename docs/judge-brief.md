@@ -23,7 +23,7 @@ From the project root, with Python 3.10 or newer:
 python examples/judge_demo.py
 ```
 
-Open the localhost URL printed in the terminal. The script starts an isolated temporary database, runs the checks and keeps the console open. Press Ctrl+C to stop it. If port 8080 is in use, add `--port 8081`. To run the checks and exit, use `python examples/judge_demo.py --once --port 0`. Routing uses offline estimates in this scenario. The public project page is an overview and does not run the Python service.
+Open the localhost URL printed in the terminal. The script starts an isolated temporary database, runs the checks and keeps the console open. Press Ctrl+C to stop it. If port 8080 is in use, add `--port 8081`. To run the checks and exit, use `python examples/judge_demo.py --once --port 0`. Routing uses offline estimates in this scenario. The [public browser demo](https://lordvictor9.github.io/Rescuneet/) uses synthetic data and does not run the Python service.
 
 ## Evidence and limitations
 
@@ -38,7 +38,8 @@ An authorised control room and hospital partner could compare matched simulated 
 ## Submission links
 
 - [Source repository](https://github.com/lordvictor9/Rescuneet)
-- [Public overview](https://lordvictor9.github.io/Rescuneet/)
+- [Interactive browser demo](https://lordvictor9.github.io/Rescuneet/)
+- [Public overview](https://lordvictor9.github.io/Rescuneet/overview.html)
 - [Demo video](https://drive.google.com/file/d/1xUNmaTxUtEwvLWk4Kn2NaHmtqtJYtZSD/view?usp=drivesdk)
 - [Pitch deck](ResQNet-Pitch.pdf)
 - [Idea brief](ResQNet-Idea.pdf)

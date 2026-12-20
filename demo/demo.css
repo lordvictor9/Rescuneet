@@ -1,0 +1,23 @@
+.backdrop-photo { background-image: url("./highway.svg"); }
+.browser-demo-notice {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 18px;
+  background: #102944;
+  color: #e5f4ff;
+  font: 600 12px/1.4 "Segoe UI", system-ui, sans-serif;
+}
+.browser-demo-notice a { color: #bfe8ff; }
+.browser-demo-notice button {
+  border: 1px solid #88a9c7;
+  border-radius: 6px;
+  padding: 4px 9px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  white-space: nowrap;
+}
