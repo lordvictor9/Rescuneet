@@ -6,6 +6,27 @@
 
 ![Concept illustration of a road incident and response hub](assets/resqnet-overview.svg)
 
+## Contents
+
+- [Demo video and pitch](#demo-video-and-pitch)
+- [Theme](#1-theme)
+- [Problem definition](#2-problem-definition)
+- [Road users and place](#3-road-users-and-place)
+- [Proposed solution](#4-proposed-solution)
+- [How it works](#how-it-works)
+- [Setup and run](#setup-and-run)
+- [Results and failure conditions](#results-and-failure-conditions)
+- [Novelty](#5-novelty)
+- [Road safety impact](#6-road-safety-impact)
+- [Evidence](#7-evidence)
+- [Feasibility and rough cost](#8-feasibility-and-rough-cost)
+- [Core team and ownership](#core-team-and-ownership)
+- [Credits and source provenance](#credits-and-source-provenance)
+
+## Demo video and pitch
+
+Watch the [ResQNet demo video](https://drive.google.com/file/d/1xUNmaTxUtEwvLWk4Kn2NaHmtqtJYtZSD/view?usp=drivesdk). The [idea brief](docs/ResQNet-Idea.pdf) and [nine-slide pitch](docs/ResQNet-Pitch.pdf) are available for review. The [recording and pitch guide](docs/demo-and-pitch.md) explains the local walkthrough. The video should be no longer than two minutes. Confirm evaluator viewing access in Google Drive before submitting.
+
 ## 1. Theme
 
 **Emergency Care that Saves Crash Victims** is the best fit among the challenge's three themes. ResQNet focuses on post-crash information sharing, response coordination and receiving-facility readiness. The proposed NH-16 corridor also relates to rural and highway safety, but emergency care is the primary theme.
@@ -21,59 +42,6 @@ The initial scenario is the NH-16 Cuttack–Bhubaneswar corridor in Odisha, incl
 ## 4. Proposed solution
 
 The prototype accepts incident telemetry over HTTP or a compact gateway frame, stores records, detects duplicate retries and streams updates to a browser console. Operators can review a 3D vehicle view, map context, estimated information, incident notes and hospital readiness. Optional gateway relay examples are included. These are software workflows for human review. The prototype has no authority to dispatch real services.
-
-## 5. Novelty
-
-### A crash signal is only the beginning — the integration is the novelty
-
-ResQNet proposes connecting vehicle safety context, rural communications and multi-agency coordination in one incident workflow. The software prototype records and displays information for human review. The four areas below separate the proposed hardware from the demonstrated backend.
-
-| Area | Concept | Status |
-| --- | --- | --- |
-| 01 · Multi-zone fire protection | Proposed monitoring and protection across the engine, fuel tank, EV battery and cabin areas. The concept names MQ-2/5, DS18B20, YG1006 and foam/aerosol protection. | Proposed hardware integration. No certified suppression system is included. |
-| 02 · Smart occupant safety | Proposed occupant-aware front and side curtain airbags and pretensioners, with seat count and optional wearable information. | Proposed hardware integration. The console can display supplied or estimated context. |
-| 03 · Coordinated responder alerts | Incident time, location and severity in a shared record for fire, police, ambulance and hospital coordination. | Backend coordination workflow is implemented. Live agency notifications require authorised integrations. Delivery time is not guaranteed. |
-| 04 · RuralConnect and RouteSync | Proposed LTE and LoRa connectivity with a microSD queue and acknowledgements, plus two route views for ambulance planning. The concept uses the India 865–867 MHz band. | Software supports compact frame intake, duplicate acknowledgement and route estimates. Device-side queuing and field coverage remain unverified. |
-
-The incident context uses evidence labels to distinguish observed, estimated and unavailable information. The map and 3D view support review of the same incident. A comparative field study has not been completed.
-
-### Comparison with common crash-alert approaches
-
-This is a qualitative comparison of typical approaches. Features vary by product, region and deployment. EU eCall includes a minimum set of data and an emergency call, so it should not be described as a location-only system.
-
-| Capability | Phone crash detection | Basic GPS / SOS | EU 112 eCall | ResQNet prototype |
-| --- | --- | --- | --- | --- |
-| Reporting device | Compatible phone or watch | Depends on device or manual input | In-vehicle system | Vehicle or gateway report |
-| Incident context | Location and crash alert, depending on product | Usually a location or distress signal | Standardised minimum data set | Extensible context with evidence labels |
-| Occupant and fire protection | Outside the typical phone alert scope | Outside the basic SOS scope | Vehicle safety systems may be separate | Integrated protection concept remains proposed |
-| Rural communications | Depends on device and service coverage | Depends on service coverage | Cellular emergency calling | LTE/LoRa concept; field coverage unverified |
-| Response coordination | Emergency services or contacts | Configured contact or service | Emergency call centre | Multi-agency workflow and hospital state tracking in software |
-
-Sources for comparison include [European Commission eCall](https://transport.ec.europa.eu/transport-themes/smart-mobility/road/its-directive-and-action-plan/interoperable-eu-wide-ecall_en), [Apple Crash Detection](https://support.apple.com/en-md/104959) and [LoRa Alliance regional parameters](https://lora-alliance.org/wp-content/uploads/2021/05/RP-2-1.0.3.pdf). The LoRa concept uses the India regional band as a planning reference. Local radio compliance and real-world performance require review.
-
-## 6. Road safety impact
-
-The target outcome is faster, more consistent post-crash coordination. A supervised pilot should measure time from incident receipt to operator acknowledgement, time to receiving-facility readiness, duplicate rate, missing-location rate and false alerts. Compare with the existing workflow using matched scenarios. Track adverse outcomes and review errors with responders. No reduction in injuries or deaths has been demonstrated.
-
-## 7. Evidence
-
-- India's Ministry of Road Transport and Highways reported **487,707 road accidents, 177,175 deaths and 471,441 injuries** in 2024. These are national figures from State and Union Territory police reports. They do not establish the effectiveness of ResQNet. [Road Accidents in India 2024, section 1](https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%20-%202024.pdf)
-- WHO estimated **1.19 million** road traffic deaths worldwide in 2021 in its 2023 report. More than half of fatalities were among pedestrians, cyclists and motorcyclists. [WHO Global Status Report on Road Safety 2023](https://www.who.int/publications/b/68866)
-- The included tests use synthetic incident data. No field dataset, patient records, clinical validation or real agency pilot was used. Corridor locations, bed counts and thresholds are demonstration configuration.
-
-## 8. Feasibility and rough cost
-
-An engineering team could prepare a supervised pilot with an authorised emergency control room, hospital representatives and road-safety partners. Start with a laptop and synthetic reports. Production use would require security, privacy, clinical, legal, connectivity and safety reviews.
-
-| Item | Indicative cost (INR) | Basis |
-| --- | ---: | --- |
-| Python, SQLite and local browser | ₹0 incremental licence cost | Existing computer assumed |
-| Optional ESP32-S3 development board | About ₹600 | [Robo Bazar listing](https://robobazar.in/product/esp32-s3-devkit-n16r8-development-board/), checked December 2026 |
-| Optional GNSS and communications modules | ₹900–₹2,500 | Planning allowance, obtain quotes |
-| Power supply, enclosure and cabling | ₹500–₹1,500 | Planning allowance |
-| Small bench prototype | About ₹2,000–₹6,000 | Rounded estimate including contingency |
-
-Costs exclude staff time, vehicle integration, connectivity plans, hosting, certification and maintenance. The supplied repository contains software and relay examples. It does not include validated vehicle firmware or certified hardware.
 
 ## How it works
 
@@ -133,9 +101,58 @@ Reproduce with `python -m unittest discover -s tests -v` and `python tests/bench
 - Operator authentication is disabled in the supplied configuration. The server is for localhost demonstrations only. Do not expose it publicly or connect it to real emergency or safety-critical systems.
 - The public overview is static. The interactive console needs the local Python server. Hindi and Odia translations use English fallback after PDF recovery. Review recovered source and translations before release.
 
-## Demo video and pitch
+## 5. Novelty
 
-Watch the [ResQNet demo video](https://drive.google.com/file/d/1xUNmaTxUtEwvLWk4Kn2NaHmtqtJYtZSD/view?usp=drivesdk). The [idea brief](docs/ResQNet-Idea.pdf) and [nine-slide pitch](docs/ResQNet-Pitch.pdf) are available for review. The [recording and pitch guide](docs/demo-and-pitch.md) explains the local walkthrough. The video should be no longer than two minutes. Confirm evaluator viewing access in Google Drive before submitting.
+### A crash signal is only the beginning — the integration is the novelty
+
+ResQNet proposes connecting vehicle safety context, rural communications and multi-agency coordination in one incident workflow. The software prototype records and displays information for human review. The four areas below separate the proposed hardware from the demonstrated backend.
+
+| Area | Concept | Status |
+| --- | --- | --- |
+| 01 · Multi-zone fire protection | Proposed monitoring and protection across the engine, fuel tank, EV battery and cabin areas. The concept names MQ-2/5, DS18B20, YG1006 and foam/aerosol protection. | Proposed hardware integration. No certified suppression system is included. |
+| 02 · Smart occupant safety | Proposed occupant-aware front and side curtain airbags and pretensioners, with seat count and optional wearable information. | Proposed hardware integration. The console can display supplied or estimated context. |
+| 03 · Coordinated responder alerts | Incident time, location and severity in a shared record for fire, police, ambulance and hospital coordination. | Backend coordination workflow is implemented. Live agency notifications require authorised integrations. Delivery time is not guaranteed. |
+| 04 · RuralConnect and RouteSync | Proposed LTE and LoRa connectivity with a microSD queue and acknowledgements, plus two route views for ambulance planning. The concept uses the India 865–867 MHz band. | Software supports compact frame intake, duplicate acknowledgement and route estimates. Device-side queuing and field coverage remain unverified. |
+
+The incident context uses evidence labels to distinguish observed, estimated and unavailable information. The map and 3D view support review of the same incident. A comparative field study has not been completed.
+
+### Comparison with common crash-alert approaches
+
+This is a qualitative comparison of typical approaches. Features vary by product, region and deployment. EU eCall includes a minimum set of data and an emergency call, so it should not be described as a location-only system.
+
+| Capability | Phone crash detection | Basic GPS / SOS | EU 112 eCall | ResQNet prototype |
+| --- | --- | --- | --- | --- |
+| Reporting device | Compatible phone or watch | Depends on device or manual input | In-vehicle system | Vehicle or gateway report |
+| Incident context | Location and crash alert, depending on product | Usually a location or distress signal | Standardised minimum data set | Extensible context with evidence labels |
+| Occupant and fire protection | Outside the typical phone alert scope | Outside the basic SOS scope | Vehicle safety systems may be separate | Integrated protection concept remains proposed |
+| Rural communications | Depends on device and service coverage | Depends on service coverage | Cellular emergency calling | LTE/LoRa concept; field coverage unverified |
+| Response coordination | Emergency services or contacts | Configured contact or service | Emergency call centre | Multi-agency workflow and hospital state tracking in software |
+
+Sources for comparison include [European Commission eCall](https://transport.ec.europa.eu/transport-themes/smart-mobility/road/its-directive-and-action-plan/interoperable-eu-wide-ecall_en), [Apple Crash Detection](https://support.apple.com/en-md/104959) and [LoRa Alliance regional parameters](https://lora-alliance.org/wp-content/uploads/2021/05/RP-2-1.0.3.pdf). The LoRa concept uses the India regional band as a planning reference. Local radio compliance and real-world performance require review.
+
+## 6. Road safety impact
+
+The target outcome is faster, more consistent post-crash coordination. A supervised pilot should measure time from incident receipt to operator acknowledgement, time to receiving-facility readiness, duplicate rate, missing-location rate and false alerts. Compare with the existing workflow using matched scenarios. Track adverse outcomes and review errors with responders. No reduction in injuries or deaths has been demonstrated.
+
+## 7. Evidence
+
+- India's Ministry of Road Transport and Highways reported **487,707 road accidents, 177,175 deaths and 471,441 injuries** in 2024. These are national figures from State and Union Territory police reports. They do not establish the effectiveness of ResQNet. [Road Accidents in India 2024, section 1](https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%20-%202024.pdf)
+- WHO estimated **1.19 million** road traffic deaths worldwide in 2021 in its 2023 report. More than half of fatalities were among pedestrians, cyclists and motorcyclists. [WHO Global Status Report on Road Safety 2023](https://www.who.int/publications/b/68866)
+- The included tests use synthetic incident data. No field dataset, patient records, clinical validation or real agency pilot was used. Corridor locations, bed counts and thresholds are demonstration configuration.
+
+## 8. Feasibility and rough cost
+
+An engineering team could prepare a supervised pilot with an authorised emergency control room, hospital representatives and road-safety partners. Start with a laptop and synthetic reports. Production use would require security, privacy, clinical, legal, connectivity and safety reviews.
+
+| Item | Indicative cost (INR) | Basis |
+| --- | ---: | --- |
+| Python, SQLite and local browser | ₹0 incremental licence cost | Existing computer assumed |
+| Optional ESP32-S3 development board | About ₹600 | [Robo Bazar listing](https://robobazar.in/product/esp32-s3-devkit-n16r8-development-board/), checked December 2026 |
+| Optional GNSS and communications modules | ₹900–₹2,500 | Planning allowance, obtain quotes |
+| Power supply, enclosure and cabling | ₹500–₹1,500 | Planning allowance |
+| Small bench prototype | About ₹2,000–₹6,000 | Rounded estimate including contingency |
+
+Costs exclude staff time, vehicle integration, connectivity plans, hosting, certification and maintenance. The supplied repository contains software and relay examples. It does not include validated vehicle firmware or certified hardware.
 
 ## Core team and ownership
 
