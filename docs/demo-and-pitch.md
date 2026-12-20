@@ -4,12 +4,12 @@
 
 ## Record a working demo in 120 seconds or less
 
-Prepare the local console using the README. Start with a fresh demo database or a fresh copy of the project. Open the console at http://127.0.0.1:8080 and keep a terminal ready in the repository folder. Use only synthetic data.
+From the repository folder run `python examples/judge_demo.py`. The script starts an isolated temporary database, runs the checks and prints the local console URL. Open that URL. Routing is offline in this scenario. Keep the terminal visible for the checks and use only synthetic data. Use only synthetic data.
 
 | Time | Show | Suggested narration |
 | --- | --- | --- |
 | 0–15 s | Standby console | A crash can leave responders with fragmented information. ResQNet brings the incident view into one workspace. |
-| 15–40 s | Run `python examples/send_demo.py` | This local script sends a synthetic incident and retries it. The server acknowledges the first request and identifies the retry. |
+| 15–40 s | Show the `judge_demo.py` terminal output | The script sends a synthetic incident and retries it. The server acknowledges the first request and identifies the retry. |
 | 40–75 s | Return to the live console and open the incident | Show the incident record, map and 3D view if the browser supports them. Point out which values are estimated. |
 | 75–100 s | Show the hospital readiness and incident notes panels | Explain how an operator can review and record coordination updates in the prototype. |
 | 100–115 s | Run `python tests/benchmark_resqnet.py --count 25` | Show the local test conditions and results. Field effectiveness remains unmeasured. |

@@ -6,6 +6,19 @@
 
 ![Concept illustration of a road incident and response hub](assets/resqnet-overview.svg)
 
+## Reviewer quick start
+
+**ResQNet helps a control-room operator review a crash report, identify duplicate retries and track hospital acknowledgement in one local console.** The proposed hardware and rural communications extensions require further validation.
+
+| Review in two minutes | Open |
+| --- | --- |
+| Understand the idea and evidence | [Reviewer brief](docs/judge-brief.md) |
+| See the product working | [Demo video](https://drive.google.com/file/d/1xUNmaTxUtEwvLWk4Kn2NaHmtqtJYtZSD/view?usp=drivesdk) |
+| Run the isolated scenario | `python examples/judge_demo.py` |
+| Review the pitch | [Nine-slide pitch](docs/ResQNet-Pitch.pdf) |
+
+The scenario starts a temporary local database and prints the console URL. Use `--port 8081` if port 8080 is occupied. Stop with Ctrl+C. The public overview is static and the interactive console runs locally.
+
 ## 1. Theme
 
 **Emergency Care that Saves Crash Victims** is the best fit among the challenge's three themes. ResQNet focuses on post-crash information sharing, response coordination and receiving-facility readiness. The proposed NH-16 corridor also relates to rural and highway safety, but emergency care is the primary theme.
@@ -95,7 +108,7 @@ Synthetic client / vehicle gateway
                 Browser console
 ```
 
-`server.py` handles HTTP and live events. `db.py` stores incidents and audit information. `dispatch.py` normalises inputs and prepares coordination estimates. `config.json` contains the sample corridor, facilities and thresholds. `static/` contains the console, map and 3D views. `connectors/` contains optional PHP and Node.js relays. `tests/` contains the integration suite and benchmark.
+`server.py` handles HTTP and live events. `db.py` stores incidents and audit information. `dispatch.py` normalises inputs and prepares coordination estimates. `config.json` contains the sample corridor, facilities and thresholds. `static/` contains the console, map and 3D views. `connectors/` contains optional PHP and Node.js relays. `tests/` contains the integration suite and benchmark. `examples/judge_demo.py` starts the isolated reviewer scenario.
 
 ## Setup and run
 
@@ -120,8 +133,10 @@ The following results were measured locally on 19 December 2026. They describe s
 | Integration suite | 7/7 passed | Temporary SQLite database and local HTTP server |
 | New incident intake | 25/25 accepted | Sequential synthetic JSON requests |
 | Duplicate retry | 25/25 deduplicated | Same incident ID submitted twice |
-| New request latency | Median 45.85 ms, p95 68.84 ms | Localhost, 25 requests, external routing forced offline |
+| New request latency | Median 39.22 ms, p95 50.19 ms | Localhost, 25 requests, external routing forced offline |
 | Missing ID or coordinates | HTTP 400 in both cases | Deliberately incomplete requests |
+
+The isolated `python examples/judge_demo.py --once --port 0` scenario also checks acknowledgement, retry deduplication, missing-location rejection and hospital-state ordering.
 
 Reproduce with `python -m unittest discover -s tests -v` and `python tests/benchmark_resqnet.py --count 25`. Timing varies by machine. The benchmark does not measure crash-detection accuracy or emergency response time.
 
