@@ -143,7 +143,7 @@ Watch the [ResQNet demo video](https://drive.google.com/file/d/1xUNmaTxUtEwvLWk4
 | --- | --- | --- |
 | Bhabesh Kumar Lenka | Hardware and firmware | ESP32-S3 Rev 3.2 schematic, sensors, UPS and LoRa/LTE firmware |
 | Subhojeet Kumar Nayak | Backend engineering | Telemetry ingestion API, SQLite persistence and ACK deduplication |
-| Soumya Sidhathara Sahoo | Backend engineering | Multi-agency coordination logic, RouteSync routing and hospital state workflow |
+| Soumya Sidhartha Sahoo | Backend engineering | Multi-agency coordination logic, RouteSync routing and hospital state workflow |
 | Varun Kumar | Frontend and visualization | Eight-layer web console, Three.js 3D virtual twin, Leaflet maps and internationalisation |
 
 Ownership is provided by the team. This repository contains the Python service, browser console and gateway examples. The hardware schematic and firmware source were not included in the supplied software package.
