@@ -1,146 +1,128 @@
-%PDF-1.3
-%‚„œ”
+%PDF-1.4
 1 0 obj
-<<
-/Producer (pypdf)
->>
+<< /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<<
-/Type /Pages
-/Count 2
-/Kids [ 4 0 R 7 0 R ]
->>
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
 endobj
 3 0 obj
-<<
-/Type /Catalog
-/Pages 2 0 R
->>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
 endobj
 4 0 obj
-<<
-/Type /Page
-/Resources <<
-/Font <<
-/F1 5 0 R
->>
->>
-/MediaBox [ 0.0 0.0 595 842 ]
-/Parent 2 0 R
-/Contents 6 0 R
->>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 5 0 obj
-<<
-/Type /Font
-/Subtype /Type1
-/BaseFont /Helvetica
->>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<<
-/Length 1853
->>
+<< /Length 3126 >>
 stream
-0.03 0.09 0.17 rg 0 740 595 102 re f
-0.4 0.88 0.80 rg
-BT /F1 25 Tf 40 800 Td (ResQNet 3D) Tj ET
-BT /F1 13 Tf 40 770 Td (Road Safety Intelligence | Idea Submission) Tj ET
-0.10 0.17 0.24 rg
-BT /F1 15 Tf 40 710 Td (Theme) Tj ET
-BT /F1 10 Tf 40 688 Td (Emergency Care that Saves Crash Victims) Tj ET
-BT /F1 15 Tf 40 655 Td (Problem) Tj ET
-BT /F1 10 Tf 40 633 Td (After a road crash, responders may need to assemble location, vehicle context and) Tj ET
-BT /F1 10 Tf 40 618 Td (hospital readiness from separate sources. Repeated or incomplete reports can complicate) Tj ET
-BT /F1 10 Tf 40 603 Td (coordination. ResQNet explores a shared incident record for human review.) Tj ET
-BT /F1 15 Tf 40 570 Td (Road users and place) Tj ET
-BT /F1 10 Tf 40 548 Td (The initial scenario covers the NH-16 Cuttack-Bhubaneswar corridor and nearby rural) Tj ET
-BT /F1 10 Tf 40 533 Td (links in Odisha. Occupants and other injured road users could benefit from better) Tj ET
-BT /F1 10 Tf 40 518 Td (coordination. Vehicle-originated reports may miss pedestrians or people without a) Tj ET
-BT /F1 10 Tf 40 503 Td (reporting device.) Tj ET
-BT /F1 15 Tf 40 470 Td (Proposed solution) Tj ET
-BT /F1 10 Tf 40 448 Td (A Python service accepts synthetic or gateway incident reports, stores them in SQLite) Tj ET
-BT /F1 10 Tf 40 433 Td (and sends live updates to a browser console. Operators can review a map, a 3D vehicle) Tj ET
-BT /F1 10 Tf 40 418 Td (view, notes and hospital readiness. The prototype supports human coordination.) Tj ET
-BT /F1 15 Tf 40 385 Td (Novelty) Tj ET
-BT /F1 10 Tf 40 363 Td (The prototype combines duplicate handling, evidence labels and coordination records in) Tj ET
-BT /F1 10 Tf 40 348 Td (one workspace. Its value compared with current practice needs a supervised evaluation.) Tj ET
-BT /F1 9 Tf 40 30 Td (ResQNet 3D  |  Hackathon prototype  |  1/2) Tj ET
+1 1 1 rg 0 0 595 842 re f
+0.035 0.09 0.16 rg 0 666 595 176 re f
+BT /F2 10 Tf 0.4 0.87 0.8 rg 1 0 0 1 42 807 Tm (IDEA SUBMISSION) Tj ET
+BT /F2 32 Tf 1 1 1 rg 1 0 0 1 42 764 Tm (ResQNet 3D) Tj ET
+BT /F1 15 Tf 1 1 1 rg 1 0 0 1 42 734 Tm (Road Safety Intelligence and Emergency Response) Tj ET
+BT /F1 11 Tf 0.68 0.84 0.84 rg 1 0 0 1 42 697 Tm (Theme: Emergency Care that Saves Crash Victims) Tj ET
+0.92 0.97 0.96 rg 42 595 511 53 re f
+BT /F2 13 Tf 0.02 0.42 0.39 rg 1 0 0 1 54 628 Tm (A shared incident record for post-crash coordination) Tj ET
+BT /F1 10 Tf 0.29 0.36 0.41 rg 1 0 0 1 54 610 Tm (Local software prototype with synthetic data and human review.) Tj ET
+BT /F2 10 Tf 0.02 0.42 0.39 rg 1 0 0 1 42 568 Tm (01) Tj ET
+BT /F2 15 Tf 0.035 0.09 0.16 rg 1 0 0 1 72 568 Tm (Problem) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 545 Tm (After a crash, responders may need to gather location, vehicle context and) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 529 Tm (hospital readiness from separate sources. Repeated reports and missing) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 513 Tm (information can complicate the handover.) Tj ET
+BT /F2 10 Tf 0.02 0.42 0.39 rg 1 0 0 1 42 481 Tm (02) Tj ET
+BT /F2 15 Tf 0.035 0.09 0.16 rg 1 0 0 1 72 481 Tm (Road users and place) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 458 Tm (The illustrative setting is the NH-16 Cuttack-Bhubaneswar corridor in Odisha) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 442 Tm (and nearby rural links. Occupants, pedestrians and two-wheeler riders may) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 426 Tm (need help. Vehicle-originated reporting can miss people without a reporting) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 410 Tm (device.) Tj ET
+BT /F2 10 Tf 0.02 0.42 0.39 rg 1 0 0 1 42 378 Tm (03) Tj ET
+BT /F2 15 Tf 0.035 0.09 0.16 rg 1 0 0 1 72 378 Tm (Proposed solution) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 355 Tm (A Python service receives incident reports, stores them in SQLite and) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 339 Tm (acknowledges retries without creating duplicate records. A browser console) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 323 Tm (shows live updates, map and 3D context, and hospital readiness for operator) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 307 Tm (review.) Tj ET
+BT /F2 10 Tf 0.02 0.42 0.39 rg 1 0 0 1 42 275 Tm (04) Tj ET
+BT /F2 15 Tf 0.035 0.09 0.16 rg 1 0 0 1 72 275 Tm (Novelty) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 252 Tm (ResQNet links incident intake, evidence labels and hospital-state tracking in) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 236 Tm (one workflow. Multi-zone protection, occupant-aware safety and hybrid rural) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 220 Tm (communications are proposed extensions. Live agency connections and certified) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 204 Tm (hardware remain unvalidated.) Tj ET
+0.78 0.84 0.86 rg 42 43 511 1 re f
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 42 26 Tm (RESQNET 3D / ROAD SAFETY HACKATHON) Tj ET
+BT /F1 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 527 26 Tm (1 / 2) Tj ET
 endstream
 endobj
 7 0 obj
-<<
-/Type /Page
-/Resources <<
-/Font <<
-/F1 8 0 R
->>
->>
-/MediaBox [ 0.0 0.0 595 842 ]
-/Parent 2 0 R
-/Contents 9 0 R
->>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R /Annots [9 0 R 10 0 R 11 0 R] >>
 endobj
 8 0 obj
-<<
-/Type /Font
-/Subtype /Type1
-/BaseFont /Helvetica
->>
-endobj
-9 0 obj
-<<
-/Length 2197
->>
+<< /Length 3343 >>
 stream
-0.03 0.09 0.17 rg 0 740 595 102 re f
-0.4 0.88 0.80 rg
-BT /F1 25 Tf 40 800 Td (ResQNet 3D) Tj ET
-BT /F1 13 Tf 40 770 Td (Road Safety Intelligence | Idea Submission) Tj ET
-0.10 0.17 0.24 rg
-BT /F1 15 Tf 40 710 Td (Impact and measurement) Tj ET
-BT /F1 10 Tf 40 688 Td (Measure time to acknowledgement and hospital readiness updates, duplicate rate, missing-) Tj ET
-BT /F1 10 Tf 40 673 Td (location rate and false alerts in a supervised pilot. Compare matched scenarios with the) Tj ET
-BT /F1 10 Tf 40 658 Td (existing workflow. No reduction in injury or death has been demonstrated.) Tj ET
-BT /F1 15 Tf 40 625 Td (Evidence) Tj ET
-BT /F1 10 Tf 40 603 Td (MoRTH reported 487,707 accidents, 177,175 deaths and 471,441 injuries in India in 2024.) Tj ET
-BT /F1 10 Tf 40 588 Td (WHO estimated 1.19 million global road traffic deaths in 2021. These figures describe) Tj ET
-BT /F1 10 Tf 40 573 Td (the problem. Sources and links are in the repository README.) Tj ET
-BT /F1 15 Tf 40 540 Td (Feasibility and cost) Tj ET
-BT /F1 10 Tf 40 518 Td (Start with an existing laptop and synthetic data. Software licence cost is estimated at) Tj ET
-BT /F1 10 Tf 40 503 Td (INR 0. An optional bench setup is estimated at INR 2,000-6,000, excluding engineering,) Tj ET
-BT /F1 10 Tf 40 488 Td (certification, connectivity and field deployment. A pilot would require authorised) Tj ET
-BT /F1 10 Tf 40 473 Td (response and hospital partners.) Tj ET
-BT /F1 15 Tf 40 440 Td (Results and limits) Tj ET
-BT /F1 10 Tf 40 418 Td (Seven integration tests passed. A sequential localhost benchmark accepted 25 of 25 new) Tj ET
-BT /F1 10 Tf 40 403 Td (reports and deduplicated 25 of 25 retries. Median intake time was 45.85 ms and p95 was) Tj ET
-BT /F1 10 Tf 40 388 Td (68.84 ms with external routing offline. Missing ID or coordinates returned HTTP 400.) Tj ET
-BT /F1 10 Tf 40 373 Td (Real-world accuracy, night and rain performance remain untested.) Tj ET
-BT /F1 15 Tf 40 340 Td (Review links) Tj ET
-BT /F1 10 Tf 40 318 Td (Project: https://github.com/lordvictor9/Rescuneet) Tj ET
-BT /F1 10 Tf 40 303 Td (Overview: https://lordvictor9.github.io/Rescuneet/) Tj ET
-BT /F1 9 Tf 40 30 Td (ResQNet 3D  |  Hackathon prototype  |  2/2) Tj ET
+1 1 1 rg 0 0 595 842 re f
+0.035 0.09 0.16 rg 0 750 595 92 re f
+BT /F2 23 Tf 1 1 1 rg 1 0 0 1 42 804 Tm (Evidence and delivery plan) Tj ET
+BT /F1 11 Tf 0.68 0.84 0.84 rg 1 0 0 1 42 779 Tm (ResQNet 3D / Idea submission) Tj ET
+BT /F2 10 Tf 0.02 0.42 0.39 rg 1 0 0 1 42 718 Tm (05) Tj ET
+BT /F2 15 Tf 0.035 0.09 0.16 rg 1 0 0 1 72 718 Tm (Road safety impact) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 695 Tm (A supervised pilot could test whether a shared record reduces time to) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 679 Tm (acknowledgement and readiness updates. Compare matched scenarios with the) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 663 Tm (current workflow. Track duplicate records, missing locations and false) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 647 Tm (alerts. Injury reduction has not been measured.) Tj ET
+BT /F2 10 Tf 0.02 0.42 0.39 rg 1 0 0 1 42 615 Tm (06) Tj ET
+BT /F2 15 Tf 0.035 0.09 0.16 rg 1 0 0 1 72 615 Tm (Evidence) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 592 Tm (MoRTH reported 487,707 road accidents, 177,175 deaths and 471,441 injuries in) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 576 Tm (India in 2024. These national figures describe the problem. They do not) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 560 Tm (measure ResQNet effectiveness. Source: Road Accidents in India 2024,) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 544 Tm (executive summary.) Tj ET
+BT /F2 10 Tf 0.02 0.42 0.39 rg 1 0 0 1 42 512 Tm (07) Tj ET
+BT /F2 15 Tf 0.035 0.09 0.16 rg 1 0 0 1 72 512 Tm (Feasibility) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 489 Tm (An authorised control room and hospital partner could review synthetic) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 473 Tm (scenarios on an existing laptop. Software licence cost is estimated at INR 0.) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 457 Tm (A small optional bench setup is estimated at INR 2,000-6,000. Engineering,) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 441 Tm (certification, connectivity and field deployment are excluded.) Tj ET
+BT /F2 10 Tf 0.02 0.42 0.39 rg 1 0 0 1 42 409 Tm (08) Tj ET
+BT /F2 15 Tf 0.035 0.09 0.16 rg 1 0 0 1 72 409 Tm (Local results and limits) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 386 Tm (Seven integration tests passed. A sequential localhost benchmark with offline) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 370 Tm (routing accepted 25 of 25 reports and deduplicated 25 of 25 retries. Median) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 354 Tm (intake was 39.22 ms and p95 was 50.19 ms. Missing ID or location returned) Tj ET
+BT /F1 11 Tf 0.1 0.17 0.23 rg 1 0 0 1 72 338 Tm (HTTP 400. Field accuracy and response times remain untested.) Tj ET
+0.92 0.97 0.96 rg 42 248 511 58 re f
+BT /F2 12 Tf 0.02 0.42 0.39 rg 1 0 0 1 54 287 Tm (Review the source and working demo) Tj ET
+BT /F1 10 Tf 0.1 0.17 0.23 rg 1 0 0 1 54 270 Tm (github.com/lordvictor9/Rescuneet) Tj ET
+BT /F1 10 Tf 0.1 0.17 0.23 rg 1 0 0 1 54 256 Tm (lordvictor9.github.io/Rescuneet/) Tj ET
+BT /F1 10 Tf 0.02 0.42 0.39 rg 1 0 0 1 42 227 Tm (Source: MoRTH Road Accidents in India 2024 \(report link\)) Tj ET
+0.78 0.84 0.86 rg 42 43 511 1 re f
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 42 26 Tm (RESQNET 3D / ROAD SAFETY HACKATHON) Tj ET
+BT /F1 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 527 26 Tm (2 / 2) Tj ET
 endstream
 endobj
+9 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 267 553 282] /Border [0 0 0] /A << /S /URI /URI (https://github.com/lordvictor9/Rescuneet) >> >>
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 252 553 266] /Border [0 0 0] /A << /S /URI /URI (https://lordvictor9.github.io/Rescuneet/) >> >>
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 223 553 241] /Border [0 0 0] /A << /S /URI /URI (https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%20-%202024.pdf) >> >>
+endobj
 xref
-0 10
+0 12
 0000000000 65535 f 
-0000000015 00000 n 
-0000000054 00000 n 
-0000000119 00000 n 
-0000000168 00000 n 
-0000000300 00000 n 
-0000000370 00000 n 
-0000002275 00000 n 
-0000002407 00000 n 
-0000002477 00000 n 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000402 00000 n 
+0000003580 00000 n 
+0000003746 00000 n 
+0000007141 00000 n 
+0000007294 00000 n 
+0000007448 00000 n 
 trailer
-<<
-/Size 10
-/Root 3 0 R
-/Info 1 0 R
->>
+<< /Size 12 /Root 1 0 R >>
 startxref
-4726
+7654
 %%EOF
